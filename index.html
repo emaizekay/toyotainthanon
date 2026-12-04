@@ -862,6 +862,12 @@
               <p class="flex items-center gap-2"><i data-lucide="phone-call" class="w-4 h-4 text-red-400"></i> <span id="contactConsultantPhone">053-222-888</span></p>
               <p class="flex items-center gap-2"><i data-lucide="message-square" class="w-4 h-4 text-emerald-400"></i> <span id="contactConsultantLine">@toyotainthanon</span></p>
             </div>
+            <div id="lineQrBox" class="hidden pt-3">
+              <div class="inline-flex flex-col items-center bg-white p-2.5 rounded-2xl shadow-sm">
+                <img id="contactLineQrImg" src="" alt="LINE QR Code" class="w-32 h-32 object-contain rounded-lg" />
+                <span class="text-[11px] font-bold text-slate-800 mt-1.5">สแกนแอดไลน์ปรึกษาฟรี</span>
+              </div>
+            </div>
           </div>
 
           <div class="space-y-2.5">
@@ -1971,6 +1977,14 @@
       const conFb = document.getElementById('contactFbLink');
       if (catFb) catFb.href = fbUrl;
       if (conFb) conFb.href = fbUrl;
+      const rawQr = String(p.line_qr_url || '').trim();
+      const qrBox = document.getElementById('lineQrBox');
+      const qrImg = document.getElementById('contactLineQrImg');
+      if (rawQr && qrBox && qrImg) {
+        const qm = rawQr.match(/\/d\/([a-zA-Z0-9_-]+)/);
+        qrImg.src = qm ? `https://drive.google.com/thumbnail?id=${qm[1]}&sz=w400` : rawQr;
+        qrBox.classList.remove('hidden');
+      }
     }
 
     function renderBanners() {
