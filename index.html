@@ -2055,7 +2055,7 @@
       const q = state.search.trim().toLowerCase();
       let list = state.models.filter(m => {
         if (state.catFilter !== 'ALL' && m.category !== state.catFilter) return false;
-        if (state.ptFilter !== 'ALL' && !(m.powertrain || '').includes(state.ptFilter)) return false;
+        if (state.ptFilter !== 'ALL' && !(m.powertrain || '').split('/').map(x => x.trim()).includes(state.ptFilter)) return false;
         if (q && !(m.model_name.toLowerCase().includes(q) || (m.highlight || '').toLowerCase().includes(q))) return false;
         return true;
       });
@@ -2074,9 +2074,10 @@
       grid.innerHTML = list.map(m => {
         const est = computeLoan(m.price_thb, 0, Math.round(m.price_thb * 0.25), 0, 2.15, 72);
         const isComp = state.compareIds.includes(m.model_id);
-        const ptStyle = (m.powertrain || '').includes('EV') ? 'bg-sky-50 text-sky-700 border-sky-200'
-          : (m.powertrain || '').includes('HEV') ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-          : (m.powertrain || '').includes('ดีเซล') ? 'bg-amber-50 text-amber-800 border-amber-200'
+        const ptTokens = (m.powertrain || '').split('/').map(x => x.trim());
+        const ptStyle = ptTokens.includes('EV') ? 'bg-sky-50 text-sky-700 border-sky-200'
+          : ptTokens.includes('HEV') ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+          : ptTokens.includes('ดีเซล') ? 'bg-amber-50 text-amber-800 border-amber-200'
           : 'bg-slate-100 text-slate-700 border-slate-200';
         const rawImg = (m.image_url || '').trim();
         let imgSrc = '';
