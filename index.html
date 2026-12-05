@@ -1201,7 +1201,6 @@
       dealer_address: '168 หมู่ 6 ถนนสันกำแพงสายใหม่ ตำบลไชยสถาน อำเภอสารภี จังหวัดเชียงใหม่ 50140',
       consultant_slogan: 'ดูแลโปร่งใส ครบทุกขั้นตอน ตั้งแต่ช่วยเลือกรุ่นรถที่เหมาะกับอาชีพและรายได้ คำนวณดอกเบี้ยและค่างวดอย่างตรงไปตรงมา เช็กเอกสารไฟแนนซ์ก่อนยื่นจริง จนถึงวันส่งมอบรถครับ',
       facebook_page_url: 'https://www.facebook.com/micktoyotacnx',
-      staff_pin: '2569',
       consultant_photo_url: 'https://drive.google.com/file/d/1jbAEFWgISIShOBTr3QB6B4XfAtfDaI8x/view?usp=share_link'
     };
 
@@ -1854,6 +1853,9 @@
         const res = await fetch(state.scriptUrl + sep + 't=' + Date.now(), { method: 'GET', cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
+        if (data.status !== 'ok' || !data.api_version || !data.profile || !Array.isArray(data.models) || !Array.isArray(data.banners)) throw new Error('Invalid CMS response');
+        const activeModels = data.models.filter(m => String(m.active).toUpperCase() !== 'FALSE');
+        if (!activeModels.length) throw new Error('No active models');
         if (data.profile && Object.keys(data.profile).length > 0) {
           state.profile = { ...FALLBACK_PROFILE, ...data.profile };
         }
@@ -2549,6 +2551,7 @@
 
     async function handleLeadSubmit(e) {
       e.preventDefault();
+      if (!document.getElementById('regPdpaCheckbox').checked) { showToast('กรุณาให้ความยินยอมก่อนส่งข้อมูล'); return; }
       const btn = document.getElementById('btnSubmitLead');
       btn.disabled = true;
       btn.textContent = 'กำลังบันทึกข้อมูล...';
@@ -2566,7 +2569,8 @@
         interested_model: modelObj ? modelObj.model_name : modelId,
         request_type: state.regType,
         quote_summary: document.getElementById('regSummary').value.trim(),
-        pdpa_consent: 'ยินยอม (PDPA 2562)',
+        pdpa_consent: document.getElementById('regPdpaCheckbox').checked,
+        request_id: window.__leadRequestId || (window.__leadRequestId = crypto.randomUUID()),
         customer_language: state.lang.toUpperCase()
       };
 
@@ -2578,26 +2582,26 @@
         payload.quote_summary ? `รายละเอียด: ${payload.quote_summary}` : null
       ].filter(Boolean).join('\n');
 
-      let sentLive = false;
-      if (state.scriptUrl) {
-        try {
-          await fetch(state.scriptUrl, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(payload)
-          });
-          sentLive = true;
-        } catch (err) {
-          sentLive = false;
-        }
+      let confirmed = false;
+      try {
+        if (!state.scriptUrl) throw new Error('No endpoint');
+        const response = await fetch(state.scriptUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const result = await response.json();
+        confirmed = result.status === 'ok' && result.request_id === payload.request_id;
+      } catch (_) {}
+      if (confirmed) {
+        window.__leadRequestId = null;
+        document.getElementById('leadRegForm').classList.add('hidden');
+        document.getElementById('regSuccessBox').classList.remove('hidden');
+        document.getElementById('regSuccessDesc').textContent = 'บันทึกข้อมูลเรียบร้อยแล้วครับ ที่ปรึกษาจะติดต่อกลับ';
+      } else {
+        showToast('ยังยืนยันการบันทึกไม่ได้ กรุณาลองอีกครั้ง หรือติดต่อทาง LINE');
       }
-
-      document.getElementById('leadRegForm').classList.add('hidden');
-      document.getElementById('regSuccessBox').classList.remove('hidden');
-      document.getElementById('regSuccessDesc').textContent = sentLive
-        ? `ข้อมูลของคุณ ${payload.customer_name} ถูกส่งเข้า Google Sheet และแจ้งเตือนไปยัง ${state.profile.consultant_name} เรียบร้อยแล้วครับ`
-        : `บันทึกข้อมูลของคุณ ${payload.customer_name} เรียบร้อย (โหมดทดสอบ — เมื่อเชื่อมลิงก์ Google Sheet แล้วข้อมูลจะวิ่งเข้าชีตและแจ้งเตือนอีเมลคุณอัตโนมัติครับ)`;
 
       btn.disabled = false;
       btn.innerHTML = `<i data-lucide="check-circle-2" class="w-5 h-5"></i><span>ส่งข้อมูลรับข้อเสนอพิเศษ</span>`;
@@ -2917,7 +2921,7 @@
       });
       document.getElementById('btnSaveScriptUrl').addEventListener('click', () => {
         const url = document.getElementById('scriptUrlInput').value.trim();
-        if (url && !url.startsWith('https://')) { showToast('กรุณาใส่ลิงก์ที่ขึ้นต้นด้วย https://'); return; }
+        if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(url)) { showToast('กรุณาใช้ URL Apps Script /exec เท่านั้น'); return; }
         saveUrl(url);
         document.getElementById('ownerSetupModal').classList.add('hidden');
         syncFromGoogleSheet();
@@ -3085,16 +3089,14 @@
       };
 
       document.getElementById('btnOpenStaffMode').addEventListener('click', () => {
-        document.getElementById('staffPinInput').value = '';
-        document.getElementById('staffPinError').classList.add('hidden');
-        document.getElementById('staffModal').classList.remove('hidden');
-        selectStaffModel(state.fin.modelId);
+        showToast('โหมดพนักงานอยู่ระหว่างย้ายไปยังระบบส่วนตัว');
       });
 
       const tryUnlockStaff = () => {
         const entered = document.getElementById('staffPinInput').value.trim();
-        const expected = String(state.profile.staff_pin || '2569').trim();
-        if (entered === expected) {
+        // Public client cannot provide staff authentication. Disabled pending private workspace.
+        const expected = null;
+        if (expected !== null && entered === expected) {
           document.getElementById('staffPinGate').classList.add('hidden');
           document.getElementById('staffWorkspace').classList.remove('hidden');
           document.getElementById('staffPinError').classList.add('hidden');
@@ -3207,7 +3209,8 @@
     // BOOTSTRAP
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
-      loadSavedUrl();
+      // Always start with the deployed endpoint, not an old browser override.
+      try { localStorage.removeItem('ti_live_script_url_v2'); } catch (_) {}
       renderAllViews();
       initEvents();
       if (state.scriptUrl) syncFromGoogleSheet();
