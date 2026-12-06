@@ -108,6 +108,35 @@ SOFTWARE.
     .contact-mick-button:focus-visible {outline:2px solid #fff;outline-offset:3px}
     #view-contact [hidden] {display:none!important}
 </style>
+<style>
+    .mck-cat {position:relative;max-width:28rem;margin-inline:auto;color:#263451}
+    .mck-cat-toggle {display:flex;align-items:center;justify-content:center;gap:.9rem;width:100%;padding:.65rem 1rem;border:1px solid #dbe5f1;border-radius:18px;background:#f1f6fd;text-align:start}
+    .mck-cat-toggle strong,.mck-cat-toggle small {display:block}
+    .mck-cat-toggle small {margin-top:.12rem;color:#465976}
+    .mck-cat-art {display:block;position:relative;flex:0 0 74px;height:62px;isolation:isolate}
+    .mck-cat-head,.mck-cat-head::before,.mck-cat-head::after,.mck-cat-tail,.mck-cat-paw {position:absolute;background:#e9ad69;border:2px solid #684329}
+    .mck-cat-head {width:53px;height:36px;left:9px;top:16px;border-radius:45% 45% 46% 46%;z-index:1}
+    .mck-cat-head::before,.mck-cat-head::after {content:"";width:15px;height:17px;top:-10px;border-radius:4px 9px 0 0;transform:rotate(-20deg);background:#f3c494;z-index:-1}
+    .mck-cat-head::before {left:0}
+    .mck-cat-head::after {right:0;transform:rotate(20deg)}
+    .mck-cat-eye {position:absolute;top:12px;width:5px;height:7px;border-radius:50%;background:#382820;left:12px}
+    .mck-cat-eye + .mck-cat-eye {left:auto;right:12px}
+    .mck-cat-nose {position:absolute;top:19px;left:21px;width:7px;height:5px;border-radius:50%;background:#934c50}
+    .mck-cat-tail {width:12px;height:30px;border-radius:12px;bottom:10px;right:3px;transform:rotate(24deg);transform-origin:bottom}
+    .mck-cat-paw {width:17px;height:22px;bottom:6px;left:47px;border-radius:13px;z-index:2;transform-origin:bottom center}
+    .mck-cat-toggle:hover .mck-cat-tail {animation:mck-cat-wag .48s ease-in-out}
+    .mck-cat-wave .mck-cat-paw {animation:mck-cat-wave .65s ease-in-out}
+    @keyframes mck-cat-wag {45%{transform:rotate(60deg)}}
+    @keyframes mck-cat-wave {35%,70%{transform:translateY(-9px) rotate(35deg)}55%{transform:translateY(-9px) rotate(-15deg)}}
+    .mck-cat-panel {border:1px solid #dbe5f1;border-radius:16px;background:white;padding:.65rem;margin-top:.5rem;display:grid;gap:.3rem}
+    .mck-cat [hidden] {display:none!important}
+    .mck-cat-panel-head {display:flex;align-items:center;justify-content:space-between;padding-inline:.5rem;gap:.5rem}
+    .mck-cat-panel-head button {font-size:1.4rem;min-width:44px;min-height:44px}
+    .mck-cat-panel > :is(button,a) {display:block;text-align:start;padding:.65rem .8rem;min-height:44px;border-radius:9px;background:#f3f6fb;font-weight:700}
+    .mck-cat-panel > a {background:#e7f6ed;color:#075335}
+    .mck-cat :is(button,a):focus-visible {outline:2px solid #31598b;outline-offset:2px}
+    @media(prefers-reduced-motion:reduce){.mck-cat-toggle:hover .mck-cat-tail,.mck-cat-wave .mck-cat-paw{animation:none}}
+</style>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -285,6 +314,19 @@ SOFTWARE.
         </div>
       </div>
 
+      <aside class="mck-cat" aria-label="แมวผู้ช่วยของมิค">
+        <button id="mck-cat-toggle" class="mck-cat-toggle" type="button" aria-expanded="false" aria-controls="mck-cat-panel">
+          <span class="mck-cat-art" aria-hidden="true"><i class="mck-cat-tail"></i><i class="mck-cat-head"><i class="mck-cat-eye"></i><i class="mck-cat-eye"></i><i class="mck-cat-nose"></i></i><i class="mck-cat-paw"></i></span>
+          <span><strong>ให้แมวช่วยไหมครับ?</strong><small>แตะเพื่อดูทางลัด</small></span>
+        </button>
+        <div id="mck-cat-panel" class="mck-cat-panel" hidden>
+          <div class="mck-cat-panel-head"><strong>วันนี้ให้ช่วยเรื่องไหนดีครับ?</strong><button id="mck-cat-close" type="button" aria-label="ปิดเมนูแมวผู้ช่วย">×</button></div>
+          <button type="button" data-cat-destination="advisor">ช่วยเลือกรถ</button>
+          <button type="button" data-cat-destination="mongkol">ดูฤกษ์ออกรถ</button>
+          <a href="https://line.me/R/oaMessage/%40948nfnyt" target="_blank" rel="noopener noreferrer">ทักมิคทาง LINE <span aria-hidden="true">↗</span></a>
+        </div>
+      </aside>
+
       <!-- Dynamic Ads / News / Discounts Board (Driven by Banners_News Tab) -->
       <div class="space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
@@ -355,6 +397,8 @@ SOFTWARE.
 
         <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </div>
+
+
     </section>
 
     <!-- ==================== VIEW 2: SMART DECISION ADVISOR ==================== -->
@@ -3059,6 +3103,36 @@ SOFTWARE.
     if (byId('plate-result').childElementCount) analyzePlate();
   });
   renderLetterTable();
+})();
+</script>
+
+<script id="mck-cat-interaction">
+(() => {
+  const toggle = document.getElementById('mck-cat-toggle');
+  const panel = document.getElementById('mck-cat-panel');
+  const close = document.getElementById('mck-cat-close');
+  function setOpen(open) {
+    panel.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.classList.toggle('mck-cat-wave', open);
+    if (!open) toggle.focus();
+  }
+  toggle.addEventListener('click', () => setOpen(panel.hidden));
+  close.addEventListener('click', () => setOpen(false));
+  toggle.closest('.mck-cat').addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !panel.hidden) setOpen(false);
+  });
+  for (const button of panel.querySelectorAll('[data-cat-destination]')) {
+    button.addEventListener('click', () => {
+      const destination = button.dataset.catDestination;
+      const navigation = document.querySelector('.nav-pill[data-view="' + destination + '"]');
+      if (!navigation) return;
+      setOpen(false);
+      navigation.click();
+      if (destination === 'mongkol') document.querySelector('[data-mk="dates"]')?.click();
+      navigation.focus({preventScroll:true});
+    });
+  }
 })();
 </script>
 </body>
