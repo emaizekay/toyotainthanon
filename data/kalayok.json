@@ -3,16 +3,33 @@
   "years": {
     "2568": {
       "official": "https://www.culture.go.th/culture_th/ewt_news.php?nid=8382",
-      "weekdays": [5, 5, 4, 0],
+      "weekdays": [
+        5,
+        5,
+        4,
+        0
+      ],
       "publishedTransition": "2025-04-16T08:27:36",
       "checked": "2026-12-06"
     },
     "2569": {
       "official": "https://www.culture.go.th/culture_th/ewt_news.php?nid=9131",
-      "weekdays": [1, 6, 0, 1],
+      "weekdays": [
+        1,
+        6,
+        0,
+        1
+      ],
       "publishedTransition": "2026-04-16T14:40:12",
       "checked": "2026-12-06"
     }
   },
-  "checks": {}
+  "checks": {
+    "2568": {
+      "state": "unavailable"
+    },
+    "2569": {
+      "state": "unavailable"
+    }
+  }
 }
