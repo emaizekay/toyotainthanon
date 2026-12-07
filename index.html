@@ -624,7 +624,7 @@ SOFTWARE.
                 <label for="finRateInput" data-i18n="fin_rate_lbl" class="block text-xs font-bold text-slate-700">อัตราดอกเบี้ยที่ใช้คำนวณ (% / ปี)</label>
               </div>
               <div class="flex items-center gap-2">
-                <input id="finRateInput" type="number" min="0" max="25" step="0.01" value="2.15" class="w-28 px-3 py-2 border rounded-xl" />
+                <input id="finRateInput" type="number" min="0" max="25" step="0.01" placeholder="—" class="w-28 px-3 py-2 border rounded-xl" />
                 <p id="finRateRuleHint" class="text-[11px] text-slate-500 leading-snug">สมมติฐานสำหรับคำนวณเบื้องต้น กรุณายืนยันกับที่ปรึกษา</p>
               </div>
             </div>
@@ -1566,7 +1566,7 @@ SOFTWARE.
       sort: 'price-asc',
       compareIds: [],
       advisor: { occ: 'employee', income: 35000, debt: 3000, use: 'city', downPct: 25 },
-      fin: { program: 'hp', modelId: 'yaris-ativ', price: 569000, paintCost: 0, rvPct: 25, downPct: 25, downBaht: 142250, discount: 0, tradeIn: 0, rate: 2.15, months: 72 },
+      fin: { program: 'hp', modelId: 'yaris-ativ', price: 569000, paintCost: 0, rvPct: 25, downPct: 25, downBaht: 142250, discount: 0, tradeIn: 0, months: 72 },
       tco: { km: 1500, fuel: 36 },
       docOcc: 'employee',
       regType: 'ขอใบเสนอราคาเฉพาะคุณ',
@@ -1650,6 +1650,48 @@ SOFTWARE.
 
     const STAFF_PORTAL_URL = 'https://script.google.com/macros/s/AKfycbx-qZKkgTCX6q03wXagvvrHLL1jPqAqKHvn_VFucfSW3lvipX_tjUFPwpH3ha2tUwRD/exec'; // Optional private Apps Script /exec URL.
     const TERMS = { hp: [48,60,72,84], sabuy: [48,60,84] };
+
+    let financeRateEditions = [];
+    const financeRateOverrides = new Map();
+    const financeDate = new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Bangkok', year:'numeric', month:'2-digit', day:'2-digit'});
+
+    function financeRateKey(f, months, date) {
+      return JSON.stringify([date.slice(0, 7), f.program, f.modelId, f.price, f.paintCost, f.discount,
+        f.downBaht, f.tradeIn, f.program === 'sabuy' ? f.rvPct : null, months]);
+    }
+
+    function resolveFinanceRate(f, months, date = financeDate.format(new Date())) {
+      const key = financeRateKey(f, months, date);
+      if (financeRateOverrides.has(key)) return {value:financeRateOverrides.get(key), source:'manual'};
+      if (f.program !== 'hp') return null;
+      const edition = financeRateEditions.find(item => item.from <= date && date <= item.through);
+      const group = edition?.groups.find(item => item.models.includes(f.modelId));
+      if (!group) return null;
+      const net = Math.max(0, f.price + f.paintCost - f.discount);
+      if (!net || f.downBaht >= net) return null;
+      const tier = Object.keys(group.tiers).map(Number).sort((a, b) => b - a)
+        .find(minimum => f.downBaht >= Math.round(net * minimum / 100));
+      const value = group.tiers[tier]?.[group.terms.indexOf(months)];
+      return Number.isFinite(value) && value >= 0 && value <= 25 ? {value, source:'standard', through:edition.through} : null;
+    }
+
+    function financeEstimate(f, months) {
+      const rate = resolveFinanceRate(f, months);
+      const result = computeLoan(f.price, f.discount, f.downBaht, f.tradeIn, rate?.value ?? 0, months, f.program, f.rvPct, f.paintCost);
+      return {...result, rate, valid: Boolean(rate) && result.valid && result.principal > 0};
+    }
+
+    async function loadFinanceRates() {
+      try {
+        const response = await fetch('finance-rates.json', {cache:'no-cache'});
+        if (!response.ok) return;
+        const data = await response.json();
+        if (Array.isArray(data.editions)) financeRateEditions = data.editions;
+      } catch (error) {
+        console.warn('Finance rate table unavailable', error);
+      }
+      updateFinanceUI();
+    }
 
     async function syncFromGoogleSheet() {
       const pill = document.getElementById('sheetSyncStatusPill');
@@ -2093,12 +2135,18 @@ SOFTWARE.
         document.getElementById('finDownBahtInput').value = net;
       }
       f.downPct = net ? Math.round(f.downBaht / net * 100) : 0;
-      document.getElementById('finRateRuleHint').textContent = ({
-        th:'ตัวเลขสำหรับประมาณการ กรุณายืนยันอัตรา ระยะเวลา และงวดสุดท้ายกับที่ปรึกษา',
-        en:'Illustration only. Confirm rate, term and final payment with your advisor.',
-        zh:'仅供估算。请向销售顾问确认利率、期数和尾款。'
-      })[state.lang];
-      const res = computeLoan(f.price, f.discount, f.downBaht, f.tradeIn, f.rate, f.months, f.program, f.rvPct, f.paintCost);
+      const res = financeEstimate(f, f.months);
+      const rateInput = document.getElementById('finRateInput');
+      if (document.activeElement !== rateInput) rateInput.value = res.rate?.value ?? '';
+      const through = res.rate?.through ? new Intl.DateTimeFormat(state.lang === 'th' ? 'th-TH' : state.lang, {
+        dateStyle:'medium', timeZone:'Asia/Bangkok'
+      }).format(new Date(res.rate.through + 'T12:00:00+07:00')) : '';
+      const hints = {
+        th:[`เรตมาตรฐานถึง ${through} · ประเมินจาก % ดาวน์เทียบราคาสุทธิ · โปรโมชันใช้เรตที่ยืนยันแยก`, 'ใช้เรตที่กรอกสำหรับงวดนี้ · กรุณายืนยันกับที่ปรึกษา', 'ยังไม่มีเรตที่ตรงกับแผนนี้ กรุณากรอกเรตของงวดนี้ที่ยืนยันกับที่ปรึกษา'],
+        en:[`Standard rate through ${through} · Down payment based on net price · Confirm promotional rates separately`, 'Manual rate for this term. Confirm with your advisor.', 'No matching rate. Enter the confirmed rate for this term.'],
+        zh:[`标准利率有效至 ${through} · 首付按净车价计算 · 优惠利率请另行确认`, '本期数使用手动输入的利率，请与顾问确认。', '暂无匹配利率。请输入顾问确认的本期数利率。']
+      };
+      document.getElementById('finRateRuleHint').textContent = hints[state.lang][res.rate?.source === 'standard' ? 0 : res.rate ? 1 : 2];
 
       document.getElementById('finDownPctText').textContent = `${f.downPct}%`;
       document.getElementById('finBadgeTerm').textContent = isSabuy
@@ -2107,14 +2155,14 @@ SOFTWARE.
       document.getElementById('finOutMonthly').textContent = res.valid ? formatBaht(res.monthlyPayment) : '—';
       document.getElementById('btnFinCopyLine').disabled = !res.valid;
       document.getElementById('btnFinRegisterQuote').disabled = !res.valid;
-      if (!res.valid) document.getElementById('finRateRuleHint').textContent = ({
+      if (res.rate && !res.valid) document.getElementById('finRateRuleHint').textContent = ({
         th:'กรุณาตรวจสอบราคา เงินดาวน์ และสัดส่วนงวดสุดท้ายกับที่ปรึกษา',
         en:'Check the price, down payment and balloon amount.',
         zh:'请确认车价、首付及尾款金额。'
       })[state.lang];
       document.getElementById('finOutCash').textContent = formatBaht(res.cashOnDelivery);
       document.getElementById('finOutPrincipal').textContent = formatBaht(res.principal);
-      document.getElementById('finOutInterest').textContent = formatBaht(res.totalInterest);
+      document.getElementById('finOutInterest').textContent = res.valid ? formatBaht(res.totalInterest) : '—';
 
       if (isSabuy) {
         document.getElementById('finRvLabelOut').textContent = `งวดที่ ${f.months} (RV ${f.rvPct}%)`;
@@ -2122,9 +2170,9 @@ SOFTWARE.
         document.getElementById('finRvRefiOut').textContent = "สอบถามเงื่อนไขปิดบัญชี การเทิร์นรถ หรือการผ่อนต่อกับโตโยต้า ลีสซิ่ง";
       }
 
-      document.getElementById('outFlatEcho').textContent = `${Number(f.rate).toFixed(2)}%`;
-      document.getElementById('outEirEcho').textContent = `${res.eirAnnual.toFixed(2)}% ต่อปี`;
-      document.getElementById('outEirBadge').textContent = `EIR ≈ ${res.eirAnnual.toFixed(2)}% ต่อปี`;
+      document.getElementById('outFlatEcho').textContent = res.rate ? `${res.rate.value.toFixed(2)}%` : '—';
+      document.getElementById('outEirEcho').textContent = res.valid ? `${res.eirAnnual.toFixed(2)}% ต่อปี` : '—';
+      document.getElementById('outEirBadge').textContent = res.valid ? `EIR ≈ ${res.eirAnnual.toFixed(2)}% ต่อปี` : 'EIR —';
 
       document.querySelectorAll('.ftenure-btn').forEach(btn => {
         const m = Number(btn.dataset.fmonths);
@@ -2140,15 +2188,15 @@ SOFTWARE.
       });
 
       document.getElementById('finTableBody').innerHTML = TERMS[f.program].map(m => {
-        const r = computeLoan(f.price, f.discount, f.downBaht, f.tradeIn, f.rate, m, f.program, f.rvPct, f.paintCost);
+        const r = financeEstimate(f, m);
         const active = m === f.months;
         return `
           <tr data-pick-fmonths="${m}" class="cursor-pointer transition ${active ? 'bg-red-50/70 font-bold' : 'hover:bg-slate-50'}">
             <td class="text-slate-900">${isSabuy ? `สบายดี ${r.payMonths}+RV (${m / 12} ปี)` : `${m} งวด (${m / 12} ปี)`}</td>
             <td class="text-right">${formatBaht(r.principal)}</td>
-            <td class="text-right">${f.rate.toFixed(2)}%</td>
-            <td class="text-right text-blue-700 font-semibold">${r.eirAnnual.toFixed(2)}%</td>
-            <td class="text-right">${formatBaht(r.totalInterest)}</td>
+            <td class="text-right">${r.rate ? r.rate.value.toFixed(2) + '%' : '—'}</td>
+            <td class="text-right text-blue-700 font-semibold">${r.valid ? r.eirAnnual.toFixed(2) + '%' : '—'}</td>
+            <td class="text-right">${r.valid ? formatBaht(r.totalInterest) : '—'}</td>
             <td class="text-right font-extrabold ${active ? 'text-[#EB0A1E]' : 'text-slate-900'}">${r.valid ? formatBaht(r.monthlyPayment) : "—"}</td>
           </tr>
         `;
@@ -2157,7 +2205,7 @@ SOFTWARE.
       // Doughnut Chart
       const canvas = document.getElementById('finDoughnutChart');
       if (canvas && typeof Chart !== 'undefined') {
-        const vals = [res.downAmount, res.principal, Math.round(res.totalInterest)];
+        const vals = [res.downAmount, res.principal, res.valid ? Math.round(res.totalInterest) : null];
         if (finChartInst) {
           finChartInst.data.datasets[0].data = vals;
           finChartInst.update();
@@ -2238,14 +2286,15 @@ SOFTWARE.
     function buildFinanceLineText() {
       const m = state.models.find(x => x.model_id === state.fin.modelId) || state.models[0];
       const f = state.fin;
-      const r = computeLoan(f.price, f.discount, f.downBaht, f.tradeIn, f.rate, f.months, f.program, f.rvPct, f.paintCost);
+      const r = financeEstimate(f, f.months);
+      if (!r.valid) return null;
       return [
         `📋 สรุปแผนค่างวด | ${state.profile.dealer_name}`,
         `🚘 รุ่นรถ: Toyota ${m.model_name}`,
         `💰 ราคารถ: ${formatBaht(f.price)}`,
         `💵 ดาวน์ ${f.downPct}%: ${formatBaht(r.downAmount)} (ออกรถ ${formatBaht(r.cashOnDelivery)})`,
         `🏦 ยอดจัด: ${formatBaht(r.principal)}`,
-        `📈 ดอกเบี้ย Flat ${Number(f.rate).toFixed(2)}% (EIR ≈ ${r.eirAnnual.toFixed(2)}%/ปี) • ${f.months} งวด`,
+        `📈 ดอกเบี้ย Flat ${r.rate.value.toFixed(2)}% (EIR ≈ ${r.eirAnnual.toFixed(2)}%/ปี) • ${f.months} งวด`,
         `ค่างวดประมาณการ: ${formatBaht(r.monthlyPayment)} × ${r.payMonths} งวด`,
         r.rvAmount ? `งวดสุดท้าย ${formatBaht(r.rvAmount)}` : '',
         `ดูแลโดย: ${state.profile.consultant_name} (${state.profile.consultant_phone})`
@@ -2596,7 +2645,20 @@ SOFTWARE.
         updateFinanceUI();
       });
       document.getElementById('finTradeInInput').addEventListener('input', e => { state.fin.tradeIn = Math.max(0, Number(e.target.value) || 0); updateFinanceUI(); });
-      document.getElementById('finRateInput').addEventListener('input', e => { state.fin.rate = Math.min(25, Math.max(0, Number(e.target.value) || 0)); updateFinanceUI(); });
+      const finRateInput = document.getElementById('finRateInput');
+      finRateInput.addEventListener('input', () => {
+        const f = state.fin;
+        const key = financeRateKey(f, f.months, financeDate.format(new Date()));
+        if (finRateInput.value !== '' && finRateInput.validity.valid) {
+          financeRateOverrides.set(key, finRateInput.valueAsNumber);
+        } else {
+          financeRateOverrides.delete(key);
+        }
+        updateFinanceUI();
+      });
+      finRateInput.addEventListener('blur', updateFinanceUI);
+      loadFinanceRates();
+
 
       document.getElementById('finTenureGroup').addEventListener('click', e => {
         const b = e.target.closest('.ftenure-btn');
@@ -2612,23 +2674,25 @@ SOFTWARE.
       });
       document.getElementById('btnResetFinance').addEventListener('click', () => {
         state.fin.paintCost = 0; document.getElementById('finPaintSelect').value = 0;
-        state.fin.discount = 0; state.fin.tradeIn = 0; state.fin.downPct = 25; state.fin.rate = 2.15; state.fin.months = state.fin.program === 'sabuy' ? 84 : 72;
+        state.fin.discount = 0; state.fin.tradeIn = 0; state.fin.downPct = 25; financeRateOverrides.clear(); state.fin.months = state.fin.program === 'sabuy' ? 84 : 72;
         document.getElementById('finDiscountInput').value = 0;
         document.getElementById('finTradeInInput').value = 0;
         document.getElementById('finDownSlider').value = 25;
-        document.getElementById('finRateInput').value = 2.15;
         selectModelInFinance(state.fin.modelId);
         showToast('รีเซ็ตค่าการคำนวณเรียบร้อย');
       });
       document.getElementById('btnFinCopyLine').addEventListener('click', () => {
-        copyText(buildFinanceLineText(),'คัดลอกผลประมาณการแล้ว');
+        const summary = buildFinanceLineText();
+        if (!summary) return;
+        copyText(summary,'คัดลอกผลประมาณการแล้ว');
         window.open(contactLineUrl(),'_blank','noopener,noreferrer');
       });
       document.getElementById('btnFinRegisterQuote').addEventListener('click', () => {
         const colors = document.getElementById('finColorSelect');
         const trims = document.getElementById('finTrimSelect');
         const choices = [trims, colors].filter(list => list.value !== '').map(list => list.selectedOptions[0].textContent).join(' • ');
-        const r = computeLoan(state.fin.price, state.fin.discount, state.fin.downBaht, state.fin.tradeIn, state.fin.rate, state.fin.months, state.fin.program, state.fin.rvPct, state.fin.paintCost);
+        const r = financeEstimate(state.fin, state.fin.months);
+        if (!r.valid) return;
         jumpToRegister(state.fin.modelId, `ประมาณการ: ดาวน์ ${state.fin.downPct}% (${formatBaht(r.downAmount)}) • ค่างวด ${formatBaht(r.monthlyPayment)} × ${r.payMonths} งวด${r.rvAmount ? ' • งวดสุดท้าย '+formatBaht(r.rvAmount) : ''}${choices ? ' • '+choices : ''}`);
       });
 
