@@ -1,0 +1,206 @@
+{
+  "checked": "2026-12-16T14:06:47+07:00",
+  "offers": [
+    {
+      "title": "โปรที่ใช่ โดนใจทุกภาค YARIS ATIV",
+      "summary": "รับข้อเสนอพิเศษดอกเบี้ย 0%* พร้อมประกันภัยชั้น 1 Toyota Care PHYD** หรือ ผ่อนต่ำเริ่มต้น 2,935 บาท*** พร้อมฟรีประกันภัยชั้น1 Toyota Care PHYD",
+      "url": "https://www.toyota.co.th/promotion/yarisativ",
+      "start": "2026-11-01",
+      "end": "2026-12-31",
+      "models": {
+        "yarisativ": "Yaris ATIV"
+      }
+    },
+    {
+      "title": "YARIS ATIV HEV จังหวะที่ใช่ ในแบบเรา",
+      "summary": "เลือกรับข้อเสนอพิเศษดอกเบี้ย 0.89%* หรือ ผ่อนต่ำเริ่มต้น 4,277 บาท/เดือน*** พร้อมฟรีประกันภัยชั้น1 Toyota Care PHYD ทุกทางเลือกรับเพิ่ม ส่วนลด 10,000 บาท หรือแพ็กเกจ Smart Plan",
+      "url": "https://www.toyota.co.th/promotion/yarisativ_hev",
+      "start": "2026-11-01",
+      "end": "2026-12-31",
+      "models": {
+        "yarisativ": "Yaris ATIV"
+      }
+    },
+    {
+      "title": "โปรที่ใช่ โดนใจทุกภาค YARIS",
+      "summary": "รับข้อเสนอพิเศษดอกเบี้ย 0%* พร้อมประกันภัยชั้น 1 Toyota Care PHYD** หรือ ผ่อนเริ่มต้น 2,165 บาท***พร้อมฟรีประกันภัยชั้น1 Toyota Care PHYD",
+      "url": "https://www.toyota.co.th/promotion/yaris",
+      "start": "2026-11-01",
+      "end": "2026-12-31",
+      "models": {
+        "yaris": "Yaris"
+      }
+    },
+    {
+      "title": "COROLLA ALTIS รุ่น HEV GR Sport, HEV Premium และ HEV Smart",
+      "summary": "รับข้อเสนอพิเศษดอกเบี้ยเริ่มต้น 0.99%* ฟรีประกันภัยชั้น1 Toyota Care PHYD** พร้อมรับรองการใช้งานแบตเตอรี่ไฮบริด 10 ปี + รับประกันระบบไฮบริด 5 ปี ไม่จำกัดระยะทาง",
+      "url": "https://www.toyota.co.th/promotion/altis",
+      "start": "2026-11-01",
+      "end": "2026-12-31",
+      "models": {
+        "altis": "Corolla Altis",
+        "altis_grsport": "Corolla Altis GR Sport"
+      }
+    },
+    {
+      "title": "COROLLA ALTIS รุ่น 1.8G",
+      "summary": "รับข้อเสนอพิเศษดอกเบี้ย 1.69%* พร้อม ฟรีประกันภัยชั้น1 Toyota Care PHYD**",
+      "url": "https://www.toyota.co.th/promotion/altis_18g",
+      "start": "2026-11-01",
+      "end": "2026-12-31",
+      "models": {
+        "altis": "Corolla Altis"
+      }
+    },
+    {
+      "title": "เป็นเจ้าของ CAMRY วันนี้ รับข้อเสนอสุดพิเศษ",
+      "summary": "เลือกรับข้อเสนอพิเศษดอกเบี้ย 1.09% หรือฟรีประกันภัยชั้น 1 Toyota Care PHYD พร้อมรับข้อเสนอขยายระยะเวลาคุ้มครอง TCFR Plus+ และขยายระยะเวลารับรองการใช้งานแบตเตอรี่ไฮบริด 10 ปี ทุกทางเลือกรับเพิ่ม ส่วนลด 10,000 บาท หรือแพ็กเกจSmart Plan",
+      "url": "https://www.toyota.co.th/promotion/camry",
+      "start": "2026-11-01",
+      "end": "2026-12-31",
+      "models": {
+        "camry": "CAMRY"
+      }
+    },
+    {
+      "title": "เป็นเจ้าของ Yaris Cross วันนี้ รับข้อเสนอเดียวกับ Motor Expo",
+      "summary": "รับข้อเสนอพิเศษ ผ่อนเริ่มต้น 4,966 บาท* หรือดอกเบี้ยพิเศษ 1.69%**** พร้อมฟรีประกันภัยชั้น1 ** หรือดอกเบี้ยพิเศษ 0.89%*** ทุกทางเลือกรับเพิ่ม ส่วนลด 10,000 บาท หรือแพ็กเกจSmart Plan",
+      "url": "https://www.toyota.co.th/promotion/yariscross",
+      "start": "2026-11-01",
+      "end": "2026-12-31",
+      "models": {
+        "yariscross": "Yaris Cross"
+      }
+    },
+    {
+      "title": "เป็นเจ้าของ Corolla Cross วันนี้ รับข้อเสนอเดียวกับ Motor Expo",
+      "summary": "รับข้อเสนอพิเศษดอกเบี้ย 0%* พร้อมประกันภัยชั้น 1 ทุกทางเลือกรับเพิ่ม ส่วนลดเงินดาวน์ 10,000 บาท หรือแพ็กเกจเช็กระยะ 10,000-50,000 กม.(Smart Plan)***",
+      "url": "https://www.toyota.co.th/promotion/corollacross",
+      "start": "2026-11-01",
+      "end": "2026-12-31",
+      "models": {
+        "corollacross": "Corolla Cross"
+      }
+    },
+    {
+      "title": "เป็นเจ้าของ Corolla Cross GR Sport วันนี้ รับข้อเสนอเดียวกับ Motor Expo",
+      "summary": "รับข้อเสนอพิเศษดอกเบี้ย 0%* พร้อมประกันภัยชั้น 1 Toyota Care PHYD** และรับเพิ่มส่วนลดเงินดาวน์ 20,000 บาท หรือ ส่วนลดเงินดาวน์ 10,000 และแพ็กเกจSmart Plan***",
+      "url": "https://www.toyota.co.th/promotion/corollacross_grsport",
+      "start": "2026-11-01",
+      "end": "2026-12-31",
+      "models": {
+        "corollacross_grsport": "Corolla Cross GR Sport"
+      }
+    },
+    {
+      "title": "ด่วน! โปรลับ bZ4X เฉพาะคุณ ทดลองขับรับเลย!",
+      "summary": "สำหรับลูกค้าทดลองขับที่ผู้แทนจำหน่ายฯ ที่ร่วมรายการ เลือกรับดอกเบี้ยพิเศษเริ่มต้น 0% นานสูงสุด 84 เดือน ผ่อนเพียง 13,652 บาท/เดือน หรือ ดาวน์ต่ำเริ่มต้น 0 บาท ทุกทางเลือกรับฟรี Toyota EV Wall Charger และฟรี ประกันภัยชั้น 1",
+      "url": "https://www.toyota.co.th/promotion/bz4x",
+      "start": "2026-11-01",
+      "end": "2026-12-31",
+      "models": {
+        "bz4x": "bZ4X"
+      }
+    },
+    {
+      "title": "ครบรอบ 75 ปี Land Cruiser รับข้อเสนอพิเศษ!",
+      "summary": "สัมผัสตำนานความแกร่ง Land Cruiser กับการเดินทางกว่า 75 ปี ซื้อรถ Land Cruiser FJ วันนี้ เลือกรับข้อเสนอที่ออกแบบมาเพื่อไลฟ์สไตล์ของคุณ",
+      "url": "https://www.toyota.co.th/promotion/landcruiser_fj",
+      "start": "2026-11-01",
+      "end": "2026-12-31",
+      "models": {
+        "landcruiser_fj": "Land Cruiser FJ"
+      }
+    },
+    {
+      "title": "พิเศษ ลูกค้าโตโยต้าซื้อฟอร์จูนเนอร์ รับข้อเสนอพิเศษ",
+      "summary": "ทางเลือกที่ 1 : ดอกเบี้ยพิเศษ 0%* พร้อมประกันภัยชั้นหนึ่ง TOYOTA Care PHYD** ทางเลือกที่ 2 : ผ่อนเริ่มต้น 9,958 บาทต่อเดือน*** พร้อมประกันภัยชั้นหนึ่ง TOYOTA Care PHYD**",
+      "url": "https://www.toyota.co.th/promotion/fortuner_leader",
+      "start": "2026-11-01",
+      "end": "2026-12-31",
+      "models": {
+        "fortuner_leader": "Fortuner Leader"
+      }
+    },
+    {
+      "title": "VELOZ คันเดียวครบ คุ้มจบต้องโปรนี้",
+      "summary": "รับข้อเสนอพิเศษดอกเบี้ย 0% พร้อมฟรีประกันภัยชั้นหนึ่ง Toyota Care หรือ ฟรีชุดแต่ง X-URBAN และโปรแกรมช่วยผ่อน 4,000 บาท/เดือน",
+      "url": "https://www.toyota.co.th/promotion/veloz",
+      "start": "2026-11-01",
+      "end": "2026-12-31",
+      "models": {
+        "veloz": "Veloz"
+      }
+    },
+    {
+      "title": "NEW INNOVA ZENIX อินไปกับโปรโมชันสุดพิเศษ",
+      "summary": "เลือกรับข้อเสนอพิเศษดอกเบี้ย 1.59%* หรือ ประกันภัยชั้น1 Toyota Care PHYD**",
+      "url": "https://www.toyota.co.th/promotion/innovazenix",
+      "start": "2026-11-01",
+      "end": "2026-12-31",
+      "models": {
+        "innovazenix": "Innova Zenix"
+      }
+    },
+    {
+      "title": "ALPHARD & VELLFIRE เอกสิทธิ์เฉพาะลูกค้าโตโยต้า",
+      "summary": "ฟรีแพ็กเกจ ULTIIMATE INCLUSIVE PROGRAM และฟรีประกันภัยชั้น1 Toyota Care PHYD*",
+      "url": "https://www.toyota.co.th/promotion/alphard",
+      "start": "2026-11-01",
+      "end": "2026-12-31",
+      "models": {
+        "alphard": "Alphard"
+      }
+    },
+    {
+      "title": "ALPHARD & VELLFIRE x Krungsri Credit Card",
+      "summary": "เอกสิทธิ์เฉพาะผู้ถือบัตรเครดิต Krungsri Private Banking และบัตรเครดิต Krungsri Exclusive Signature รับส่วนลดมูลค่า 50,000 บาท พร้อมฟรี ประกันภัยชั้น 1 Toyota Care PHYD และ ULTIMATE INCLUSIVE PROGRAM",
+      "url": "https://www.toyota.co.th/promotion/alphardxkrungsricreditcard",
+      "start": "2026-11-01",
+      "end": "2026-12-31",
+      "models": {
+        "alphard": "Alphard"
+      }
+    },
+    {
+      "title": "Hilux Champ จัดเต็ม รับดอกเบี้ย 0%",
+      "summary": "สำหรับผู้ประกอบการ SME และเจ้าของธุรกิจทุกประเภท พิเศษ! เฉพาะลูกค้าโตโยต้า รับส่วนลดเงินดาวน์ 10,000 บาท**",
+      "url": "https://www.toyota.co.th/promotion/hiluxchamp",
+      "start": "2026-11-01",
+      "end": "2026-12-31",
+      "models": {
+        "hilux_champ": "Hilux Champ"
+      }
+    },
+    {
+      "title": "ซื้อไฮลักซ์ ทราโว่ พรีรันเนอร์",
+      "summary": "ลูกค้าโตโยต้ารับข้อเสนอพิเศษ ซื้อไฮลักซ์ ทราโว่ พรีรันเนอร์",
+      "url": "https://www.toyota.co.th/promotion/hiluxtravo_prerunner",
+      "start": "2026-11-01",
+      "end": "2026-12-31",
+      "models": {
+        "hilux_travo_prerunner_4trex": "Hilux Travo Prerunner & 4TREX"
+      }
+    },
+    {
+      "title": "ซื้อไฮลักซ์ ทราโว่ โอเวอร์แลนด์",
+      "summary": "ลูกค้าโตโยต้ารับข้อเสนอพิเศษ ซื้อไฮลักซ์ ทราโว่ โอเวอร์แลนด์",
+      "url": "https://www.toyota.co.th/promotion/hiluxtravo_overland",
+      "start": "2026-11-01",
+      "end": "2026-12-31",
+      "models": {
+        "hilux_travo_overland": "Hilux Travo Overland"
+      }
+    },
+    {
+      "title": "ซื้อไฮลักซ์ ทราโว่ อี",
+      "summary": "ลูกค้าโตโยต้ารับข้อเสนอพิเศษ ซื้อไฮลักซ์ ทราโว่-อี",
+      "url": "https://www.toyota.co.th/promotion/hiluxtravo_e",
+      "start": "2026-11-01",
+      "end": "2026-12-31",
+      "models": {
+        "hilux_travo_e": "Hilux Travo-e"
+      }
+    }
+  ]
+}

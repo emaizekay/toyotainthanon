@@ -1,0 +1,23 @@
+name: Toyota Thailand offers
+on:
+  schedule:
+    - cron: '17 0,6,12,18 * * *'
+  workflow_dispatch:
+  push:
+    paths: ['scripts/toyota_offers.py', '.github/workflows/toyota-offers.yml']
+permissions:
+  contents: write
+concurrency: toyota-offers
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/toyota_offers.py
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/toyota-offers.json
+          git diff --cached --quiet || git commit -m 'Refresh dated Toyota Thailand offers'
+          git push origin HEAD:main
