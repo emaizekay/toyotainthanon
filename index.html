@@ -1172,7 +1172,7 @@ body:has(#mk-modal[open]){overflow:hidden}
       <div id="mk-calendar" class="mk-calendar" role="group" aria-label="ปฏิทินวันรับรถ"></div>
       <div id="mk-date-result" class="mk-results" aria-live="polite"></div>
       <a id="mk-date-line" class="mk-line" href="https://line.me/R/oaMessage/%40948nfnyt" target="_blank" rel="noopener noreferrer" hidden>ทัก LINE เพื่อนัดรับรถ</a>
-      <details class="mk-method"><summary>วิธีคำนวณและแหล่งอ้างอิง</summary>
+<details class="mk-trace"><summary>อ่านปฏิทินอย่างไร</summary>เลือกวันที่เพื่อแยกเกณฑ์ของวันออกจากยาม 90 นาที วันเดียวอาจมีทั้งเกณฑ์ส่งเสริมและควรเลี่ยง ตัวเลขปีที่ใช้อาจต่างจากปีปฏิทินก่อนวันเถลิงศก ประกาศระบุวันกาลโยค ส่วนการจัดกลุ่มสีปฏิทินและคำแนะนำเป็นการตีความของเว็บไซต์</details>      <details class="mk-method"><summary>วิธีคำนวณและแหล่งอ้างอิง</summary>
         <p>ใช้กาลโยคชุดเดิมจนถึงเวลาเถลิงศก จากนั้นใช้จุลศักราชใหม่ สูตรทั้งสี่หารด้วย 7 เพื่อหาวันในสัปดาห์ และหารด้วย 8 เพื่อหายามกลางวัน ยามละ 90 นาที เริ่ม 06:00 น. ถ้าเศษเป็นศูนย์ให้นับเป็นลำดับสุดท้าย</p>
         <p>หน้านี้ให้วันแนะนำเมื่อมีธงชัยหรืออธิบดีอย่างเดียว ถ้าวันเดียวมีเกณฑ์ส่งเสริมและควรเลี่ยง จะแสดงทั้งคู่ ยามดีในวันควรเลี่ยงเป็นข้อมูลประกอบและยังมีเกณฑ์ระดับวันอยู่</p>
         <p class="mk-note">ผลเป็นฤกษ์ทั่วไปตามตำรา ใช้ประกอบกับความพร้อมของผู้รับรถและเวลาที่โชว์รูมยืนยัน</p>
@@ -1184,26 +1184,26 @@ body:has(#mk-modal[open]){overflow:hidden}
       <div class="mk-fields"><label>วันเกิดของผู้ขับหลัก<select id="mk-day"></select></label><label>สิ่งที่อยากเสริม<select id="mk-color-goal"><option value="all">ดูทุกด้าน</option><option value="0">การงาน</option><option value="1">โชคลาภ</option><option value="2">ผู้ใหญ่สนับสนุน</option></select></label></div>
       <div id="mk-color-result" class="mk-results" aria-live="polite"></div>
       <h3>เทียบสีตัวถัง Toyota ประเทศไทย</h3>
-<div class="mk-fields"><label>เลือกรุ่น<select id="mk-model"><option value="">ทุกรุ่น</option></select></label><label>ค้นหาชื่อสีหรือโทนสี<input id="mk-query" placeholder="เช่น ขาว หรือ Pearl"></label></div>
+<div class="mk-fields"><label>เลือกรุ่น<select id="mk-model"><option value="">ทุกรุ่น</option></select></label><label>ค้นหาชื่อสีหรือโทนสี<input id="mk-query" placeholder="เช่น ขาว หรือ Pearl"></label></div><label style="display:flex;align-items:center;gap:8px;margin:12px 0"><input type="checkbox" id="mk-only" style="width:auto">เฉพาะสีที่ตรงกับด้านที่เลือก</label>
 <p class="mk-note">เทียบจากสีตัวถังหลัก หลังคาแสดงแยก สีขาวไม่ถือเป็นสีครีมโดยอัตโนมัติ • แตะชื่อรุ่นเพื่อดูต้นทาง</p>
 <p id="mk-count" aria-live="polite"></p><div id="mk-paints"></div>
-<p class="mk-note">ข้อมูลจากหน้ารุ่น Toyota ประเทศไทย ตรวจ 16 ธ.ค. 2569 • ตัวอย่างเฉดสีสำหรับเทียบเบื้องต้น สีตัวถังจริงขึ้นอยู่กับรุ่นและรุ่นย่อยของรถ</p>
+<p class="mk-note">รายชื่อสีจากข้อมูลที่รวบรวมไว้ ไม่ใช่สต็อกปัจจุบัน กรุณาเช็กรุ่นย่อยกับ Toyota จากลิงก์ใต้สีแต่ละรายการ</p><details class="mk-trace"><summary>ที่มาของสีและวิธีจับคู่</summary>ใช้ตารางทักษา 8 วันเกิดของ Goosiam แยกพุธกลางวันและกลางคืน เว็บไซต์จัดโทนจากชื่อสีตัวถัง ไม่ตีความสีเงินเป็นบรอนซ์หรือสีขาวเป็นครีม ชื่อสีเฉพาะที่กำกวมจะแสดงแยก รายการสีมงคลเป็นความเชื่อที่เว็บไซต์นำมาเทียบเอง</details>
       <p><a href="https://goosiam.com/th/articles/lucky-car-color-2570" target="_blank" rel="noopener noreferrer">ตารางสีหลักทักษาจาก Goosiam</a></p>
     </section>
     <section id="mk-tarot" class="mk-panel" hidden>
 <div class="sky"><small>✧　RIDER–WAITE–SMITH　·　78 CARDS　✧</small><h2>เปิดไพ่ทาโร่</h2>
-<p>นึกถึงเรื่องเดียวที่อยากเข้าใจ เช่น “ฉันมองข้ามอะไรไปในเรื่องนี้?”</p>
-<div class="controls"><select aria-label="รูปแบบการอ่าน" id="mk-spread"><option value="1">1 ใบ · มุมมองวันนี้</option><option value="3">3 ใบ · สำรวจทางเลือก</option></select><button type="button" id="mk-draw">↻ สับไพ่ใหม่</button></div><p id="mk-step" aria-live="polite"></p>
+<style>#mk-tarot .controls select{max-width:100%;padding-right:32px}#mk-reflect{font-weight:600;margin:12px 0;color:#51396f}#mk-tarot .controls select:focus-visible{outline:3px solid #caa759}#mk-tarot #mk-modal a{text-decoration:underline}#mk-tarot .mk-face.rev{transform:rotate(180deg)}.mk-trace{margin:12px 0;padding:12px 16px;background:#f0f5fa;color:#31405c;border-radius:14px;line-height:1.75;font-size:14px}.mk-trace summary{cursor:pointer;font-weight:700}</style><p>นึกถึงเรื่องเดียวที่อยากเข้าใจ เช่น “ฉันมองข้ามอะไรไปในเรื่องนี้?”</p>
+<div class="controls"><select id="mk-topic" aria-label="หัวข้อที่อยากทบทวน"><option>ภาพรวมชีวิต</option><option>ความรัก</option><option>การงาน</option><option>การเงิน</option><option>การเดินทางและการตัดสินใจ</option></select><select id="mk-direction" aria-label="ทิศไพ่"><option value="up">ตั้งตรงเท่านั้น</option><option value="both">สุ่มตั้งตรงและกลับหัว</option></select><select aria-label="รูปแบบการอ่าน" id="mk-spread"><option value="1">1 ใบ · มุมมองวันนี้</option><option value="3">3 ใบ · สำรวจทางเลือก</option></select><button type="button" id="mk-draw">↻ สับไพ่ใหม่</button></div><small>เปลี่ยนตัวเลือกเพื่อเริ่มรอบใหม่</small><p id="mk-step" aria-live="polite"></p>
       <div id="mk-hand" class="mk-hand" role="group" aria-label="เลือกไพ่คว่ำ"></div></div>
       <dialog id="mk-modal" aria-labelledby="mk-name">
 <form method="dialog"><button autofocus aria-label="ปิดคำอ่าน">ปิด ×</button></form>
-<div id="mk-reading"><div id="mk-art"></div><div><small id="mk-position"></small><h2 id="mk-name"></h2><p id="mk-key"></p><p id="mk-story"></p><p id="mk-reflect"></p><b>ลองนำไปใช้</b><p id="mk-action"></p></div></div>
-<p class="mk-note">อ่านไพ่ตั้งตรงเพื่อทบทวนตัวเอง ไม่ใช่ข้อสรุปอนาคต</p>
+<div id="mk-reading"><div id="mk-art"></div><div><small id="mk-position"></small><h2 id="mk-name"></h2><p id="mk-key"></p><p id="mk-story"></p><p id="mk-reflect"></p><b>ตัวอย่างที่ลองปรับใช้ได้</b><p id="mk-action"></p></div></div>
+<p class="mk-note">อ่านเพื่อทบทวนตัวเอง ภาพอธิบายสัญลักษณ์เดิม ส่วนทิศไพ่เปลี่ยนมุมตีความ คำถามและตัวอย่างเป็นของเว็บไซต์</p><a href="https://labyrinthos.co/blogs/tarot-card-meanings-list" target="_blank" rel="noopener">Labyrinthos · เทียบไพ่สองทิศ</a> · 
 <a href="https://en.wikisource.org/wiki/The_Pictorial_Key_to_the_Tarot" target="_blank" rel="noopener">A. E. Waite · The Pictorial Key to the Tarot</a>
 </dialog>
 <div id="mk-tarot-result" class="mk-results" aria-live="polite"></div>
       <p class="mk-note">คำอ่านไพ่ใช้สะท้อนมุมมองและเพื่อความบันเทิง ความแม่นยำในการทำนายอนาคตไม่มีเกณฑ์ยืนยัน</p>
-      <p><a href="https://en.wikisource.org/wiki/The_Pictorial_Key_to_the_Tarot" target="_blank" rel="noopener noreferrer">ต้นตำรา A. E. Waite</a> · <a href="https://commons.wikimedia.org/wiki/Category:Rider-Waite_tarot_deck" target="_blank" rel="noopener">ภาพชุดปี 1910 โดย Pamela Colman Smith</a> · คำอ่านภาษาไทยเรียบเรียงและยกตัวอย่างโดยเว็บไซต์</p>
+      <p><a href="https://en.wikisource.org/wiki/The_Pictorial_Key_to_the_Tarot" target="_blank" rel="noopener noreferrer">ต้นตำรา A. E. Waite</a> · <a href="https://commons.wikimedia.org/wiki/Category:Rider-Waite_tarot_deck" target="_blank" rel="noopener">ภาพชุดปี 1910 โดย Pamela Colman Smith</a> · <a href="https://labyrinthos.co/blogs/tarot-card-meanings-list" target="_blank" rel="noopener">Labyrinthos · ความหมายตั้งตรงและกลับหัว</a> · คำอ่านภาษาไทยเรียบเรียงและยกตัวอย่างโดยเว็บไซต์</p>
     </section>
     <section id="mk-plates" class="mk-panel" hidden>
       <h2>คำนวณเลขทะเบียนรถมงคล</h2>
@@ -1222,7 +1222,7 @@ body:has(#mk-modal[open]){overflow:hidden}
         <p class="mk-note">ตัวเลือกสลับค่าจะเปลี่ยนเฉพาะผลรวมที่นับอักษร เช่น ค เปลี่ยนจาก 3 เป็น 4 และ ต เปลี่ยนจาก 4 เป็น 3</p>
         <p id="mk-letter-table"></p>
       </details>
-      <p><a href="https://siamnumbers.com/lucky-numbers/license-plate/" target="_blank" rel="noopener noreferrer">วิธีอ่านผลรวมและคู่เลขจาก SiamNumbers</a> · <a href="https://www.scb.co.th/th/personal-banking/stories/home-car/car-registration" target="_blank" rel="noopener">SCB · ลดเลขท้ายเป็นหลักเดียว</a> · <a href="https://www.horakom.com/number-meaning" target="_blank" rel="noopener">Horakom · คู่เลข 00–99</a></p><p class="mk-note">คำตีความเป็นความเชื่อต่างสำนัก จึงอาจต่างกัน ไม่ใช้ประเมินความปลอดภัยหรือยืนยันสิทธิ์จดทะเบียน</p>
+<details class="mk-trace"><summary>ทำไมแต่ละเว็บให้ผลต่างกัน</summary>สูตรรวมป้ายใช้ค่าหมวดและตัวเลขทุกตัว ส่วนสูตรลดเหลือหลักเดียวใช้เฉพาะเลขท้าย คู่เลขอ่านทีละสองหลักซ้อนกัน เช่น 007 เป็น 00 และ 07 ไม่จับคู่ข้ามตัวอักษร กรณีผลรวมนอกบัญชี SiamNumbers เว็บไซต์จะเทียบเป็นคู่ตาม Horakom แยกจากการคำนวณจริง คำอธิบายเลขเดี่ยวเป็นข้อคิดที่เว็บไซต์เรียบเรียง</details>      <p><a href="https://siamnumbers.com/lucky-numbers/license-plate/" target="_blank" rel="noopener noreferrer">วิธีอ่านผลรวมและคู่เลขจาก SiamNumbers</a> · <a href="https://www.scb.co.th/th/personal-banking/stories/home-car/car-registration" target="_blank" rel="noopener">SCB · ลดเลขท้ายเป็นหลักเดียว</a> · <a href="https://www.horakom.com/number-meaning" target="_blank" rel="noopener">Horakom · คู่เลข 00–99</a></p><p class="mk-note">คำตีความเป็นความเชื่อต่างสำนัก จึงอาจต่างกัน ไม่ใช้ประเมินความปลอดภัยหรือยืนยันสิทธิ์จดทะเบียน</p>
     </section>
     <p class="mk-note" style="margin:12px 0">ฤกษ์ สี ไพ่ และทะเบียนในหน้านี้อ้างอิงคติความเชื่อและตำราที่ระบุในแต่ละเครื่องมือ</p>
   </div>
@@ -2965,7 +2965,11 @@ body:has(#mk-modal[open]){overflow:hidden}
   let liveSources = false;
   const meanYearMs = 31558356000;
   const epochThaiClock = Date.UTC(2026, 3, 16, 14, 58, 12);
-  const changeOfEra = year => epochThaiClock + (year - 2569) * meanYearMs;
+const changeOfEra = year => {
+ const stamp=sources.years[year]?.publishedTransition;
+ const local=typeof stamp==='string'&&/^\d{4}-04-\d\dT\d\d:\d\d:\d\d$/.test(stamp)?Date.parse(stamp+'Z'):NaN;
+ return [2568,2569].includes(year)&&Number.isFinite(local)?local+1080000:epochThaiClock+(year-2569)*meanYearMs;
+};
   const order = (value, divisor) => value % divisor || divisor;
   function rules(eraYear) {
     const cs = eraYear - 1181;
@@ -3011,7 +3015,7 @@ body:has(#mk-modal[open]){overflow:hidden}
     const detail = byId('source-detail');
     const link = byId('official-record');
     const scope = 'กาลโยคชุด พ.ศ. ' + eraYear;
-    link.hidden = !current;
+    byId('year-source').href='https://myhora.com/calendar/songkran.aspx?year='+eraYear;link.hidden = !current;
     if (current) link.href = current.official;
     title.textContent = !current ? 'คำนวณล่วงหน้า · รอประกาศที่ตรวจยืนยัน' :
       warning === 'conflict' ? 'พบข้อมูลต่างกัน · ใช้ชุดที่ตรวจแล้ว' :
@@ -3022,6 +3026,8 @@ body:has(#mk-modal[open]){overflow:hidden}
     }).format(new Date(current.checked + 'T00:00:00Z')) : '';
     detail.textContent = scope + checked + ' · ช่วงยามและเวลาเถลิงศกตามแบบคำนวณสุริยยาตร์และกาลโยค' +
       (liveSources ? '' : ' · แสดงข้อมูลที่มากับไฟล์เว็บ');
+    const moment=new Date(changeOfEra(eraYear)).toISOString();
+    detail.textContent+=' · เริ่มใช้ '+moment.slice(8,10)+' เม.ย. '+eraYear+' เวลา '+moment.slice(11,19)+' น. (ไทย)'+(eraYear===2569?' · ประกาศระบุ 14:40:12 ตามเวลาท้องถิ่นกรุงเทพฯ เมื่อเทียบเวลาไทยปัจจุบันคือ 14:58:12 น. ตามหมายเหตุของมายโหรา':' · '+(eraYear===2568?'ปรับเวลาท้องถิ่นตามเกณฑ์เดียวกัน':'เวลาโดยประมาณ'));
   }
   function isVerifiedEntry(entry) {
     return entry && typeof entry.official === 'string' &&
@@ -3136,7 +3142,7 @@ body:has(#mk-modal[open]){overflow:hidden}
   const catalog={"camry": ["CAMRY", {"Precious Metal": "#777779", "Cement Gray Metallic": "#6E7278", "Platinum White Pearl": "#EBEBED", "Attitude Black Mica": "#1A1A1A"}], "gr86": ["GR86", {"Solid Gray": "#5E6E7D", "Crystal White Pearl": "#e0e0e2", "Ice Silver Metallic": "#cccbcd", "Magnetite Gray Metallic": "#7b787b", "Ignition Red": "#e83b3f", "Sapphire Blue Pearl": "#2e4e9a", "Crystal Black Silica": "#4b4946"}], "gryaris": ["GR Yaris", {"Super White II": "#ECEEF0", "Precious Metal": "#6F6F71", "Emotional Red II": "#780D0F", "Precious Black": "#363636"}], "grcorolla": ["GR Corolla", {"Super White II": "#ECEEF0", "Precious Metal": "#6F6F71", "Emotional Red II": "#780D0F", "Black": "#363636"}], "grsupra": ["GR Supra", {"Prominence Red": "#d11a14", "White Metallic": "#ffffff", "Matte Avalanche White Me.": "#dce5ef", "Black Metallic": "#16171a", "Matte Black": "#27282D", "Volcanic Ash Gray Me.": "#4f5254", "Dawn Blue Me.": "#003085", "Matte Storm Gray Metallic": "#354d55", "Plasma Orange": "#F16059"}], "yarisativ": ["Yaris ATIV", {"Platinum White Pearl": "#e3e4e4", "Metal Stream Metallic": "#A2AAAD", "Urban Metal": "#3E3E3E", "Attitude Black Mica": "#000000", "Red Mica Metallic": "#aa0f17", "Metal Stream": "#A2AAAD", "Cement Gray Metallic / Black Roof": "#BBC0C2, #000000", "Platinum White Pearl / Black Roof": "#e3e4e4 , #000000", "Super White II": "#ffffff"}], "yarisativ_nightshade": ["Yaris ATIV Nightshade", {"Cement Gray Metallic / Black Roof": "#BBC0C2, #000000", "Platinum White Pearl / Black Roof": "#e3e4e4 , #000000"}], "yarisativ_grsport": ["Yaris ATIV GR Sport", {"Red Mica Metallic Black Roof": "#aa0f17,#000000", "Platinum White Pearl Black Roof": "#e3e4e4,#000000", "Attitude Black Mica": "#000000"}], "yaris": ["Yaris", {"Cement Gray Metallic / Black Roof": "#8C8B91, #000000", "Platinum White Pearl / Black Roof": "#F1F1F1, #000000", "Red Mica Metallic / Black Roof": "#AB201D, #000000", "Platinum White Pearl": "#F1F1F1", "Urban Metal": "#3F3F3F", "Metal Stream Metallic": "#ADB7B9", "Attitude Black Mica": "#000000", "Cement Gray Metallic": "#8C8B91", "Red Mica Metallic": "#AB201D", "Super White II": "#FFFFFF"}], "altis": ["Corolla Altis", {"Cement Gray Metallic": "#888D97", "Platinum White Pearl": "#e6e6e7", "Metal Stream Metallic": "#878586", "Attitude Black Mica": "#000000"}], "altis_grsport": ["Corolla Altis GR Sport", {"Platinum White Pearl  / Black Roof": "#e6e6e7, #000000", "Red Mica Metallic / Black Roof": "#982739, #000000", "Attitude Black Mica": "#000000"}], "yariscross": ["Yaris Cross", {"Dark Turquoise / Black Roof": "#063A67,#000000", "Platinum White Pearl / Black Roof": "#e3e4e4 , #000000", "Metal Stream Metallic / Black Roof": "#5A5F67,#000000", "Dark Turquoise": "#063A67", "Platinum White Pearl": "#EDEEF0", "Metal Stream Metallic": "#5A5F67", "Urban Metal": "#3A4B5D", "Attitude Black Mica": "#000000", "Cement Gray Metallic / Black Roof": "#BBC0C2, #000000"}], "yariscross_nightshade": ["Yaris Cross Nightshade", {"Cement Gray Metallic / Black Roof": "#BBC0C2, #000000", "Platinum White Pearl / Black Roof": "#e3e4e4 , #000000"}], "corollacross": ["Corolla Cross", {"Platinum White Pearl": "#efefef", "Attitude Black Mica": "#000000", "Metal Stream Metallic": "#5f5f5f", "Cement Gray Metallic": "#636867"}], "corollacross_grsport": ["Corolla Cross GR Sport", {"Platinum White Pearl / Black Roof": "#f3f3f3, #000000", "Emotional Red / Black Roof": "#a42130, #000000", "Attitude Black Mica": "#000000"}], "bz4x": ["bZ4X", {"Platinum White Pearl / Black Roof": "#E3E3E3,#000000", "Precious Metal / Black Roof": "#747678,#000000", "Emotional Red 2 / Black Roof": "#950808,#000000", "Platinum White Pearl": "#E3E3E3", "Precious Metal": "#747678", "Attitude Black Mica": "#151515"}], "landcruiser_fj": ["Land Cruiser FJ", {"Platinum White Pearl Mica": "#DBDCDD", "Ash": "#474C55", "Smoky Blue": "#4F6B86"}], "fortuner_leader": ["Fortuner Leader", {"Platinum White Pearl": "#f0f0ef", "Silver Metallic": "#b0b4b8", "Dark Grey Metallic": "#575656", "Attitude Black Mica": "#1b1b1b"}], "fortuner_legender": ["Fortuner Legender", {"Attitude Black Mica": "#1b1b1b", "Platinum White Pearl / Black Top": "#f0f0ef,#000000", "Emotional Red / Black Top": "#be1522,#000000"}], "fortuner_grsport": ["Fortuner GR Sport", {"Emotional Red Black Top": "#c51627,#000000", "Platinum White Pearl Black Top": "#f5f5f5,#000000", "Attitude Black Mica": "#0d0d0d"}], "veloz": ["Veloz", {"PURPLISH SILVER MICA METALLIC": "#737275", "PLATINUM WHITE PEARL": "#d1d9db", "DARK RED MICA METALLIC": "#8e2b37", "BLACK METALIC": "#010000"}], "innovazenix": ["Innova Zenix", {"Platinum White Pearl": "#e6e6e7", "Silver Metallic": "#C6CBCF", "Attitude Black Mica": "#000000"}], "alphard": ["Alphard", {"Eclipse Edition": "#494C4E", "Neutral Black": "#323134", "Platinum White Pearl": "#F5F5F5", "Precious Metal": "#969D9F"}], "hilux_champ": ["Hilux Champ", {"SUPER WHITE II": "#FFFFFF", "Ash GREY": "#686A6B", "SILVER Metallic": "#CFD1D1"}], "hilux_travo_standard": ["Hilux Travo Standard Cab", {"Ash": "#51545E", "Silver Metallic": "#9B9CA0", "Super White II": "#EFF0F1"}], "hilux_travo_zedition": ["Hilux Travo Z Edition", {"Ash": "#51545E", "Silver Metallic": "#9B9CA0", "Attitude Black Mica": "#1D1D1D", "Super White II": "#EFF0F1"}], "hilux_travo_prerunner_4trex": ["Hilux Travo Prerunner & 4TREX", {"Ash": "#51545E", "Attitude Black Mica": "#1D1D1D", "Silver Metallic": "#9B9CA0", "Super White II": "#EFF0F1", "Sulfur Metallic": "#BF8945"}], "hilux_travo_overland": ["Hilux Travo Overland", {"Sulfur Metallic": "#BF8945", "Attitude Black Mica": "#1D1D1D", "Ash": "#51545E", "Platinum White Pearl Mica": "#EFF0F1"}], "hilux_travo_e": ["Hilux Travo-e", {"Platinum White Pearl Mica": "#EFF0F1", "Ash": "#51545E"}], "hiace": ["Hiace", {"White": "#ffffff", "Silver Mica Metallic": "#a5aeb5"}], "commuter": ["Commuter", {"White": "#ffffff", "Silver Mica Metallic": "#a5aeb5"}], "majesty": ["Majesty", {"Neutral Black": "#000000", "Platinum White Pearl": "#ffffff"}], "coaster": ["Coaster", {"White": "#ffffff"}]};
   const toneOf = name => {
     const body=name.split(/\s+(?:\/\s*)?Black (?:Roof|Top)/i)[0];
-    return [[/white/i,'ขาว'],[/black/i,'ดำ'],[/red/i,'แดง'],[/blue|turquoise/i,'น้ำเงิน'],[/orange/i,'ส้ม'],[/purplish/i,'เงินอมม่วง'],[/silver|metal stream/i,'เงิน'],[/sulfur/i,'ทอง'],[/gr[ae]y|ash|metal|eclipse/i,'เทา']].find(([pattern])=>pattern.test(body))?.[1] || 'อื่น ๆ';
+    return [[/turquoise/i,'เขียวอมฟ้า'],[/sulfur|eclipse/i,'เฉดเฉพาะ'],[/white/i,'ขาว'],[/black/i,'ดำ'],[/red/i,'แดง'],[/blue|turquoise/i,'น้ำเงิน'],[/orange/i,'ส้ม'],[/purplish/i,'เงินอมม่วง'],[/silver|metal stream/i,'เงิน'],[/sulfur/i,'ทอง'],[/gr[ae]y|ash|metal|eclipse/i,'เทา']].find(([pattern])=>pattern.test(body))?.[1] || 'อื่น ๆ';
   };
   for(const [slug,[model]] of Object.entries(catalog)) byId('model').add(new Option(model,slug));
   function paintList(){
@@ -3148,7 +3154,7 @@ body:has(#mk-modal[open]){overflow:hidden}
       for(const [raw,hex] of Object.entries(entries)){
         const name=raw.replace(/\s+/g,' ').replace(/\bMe\./g,'Metallic'),tone=toneOf(name);
         if(!(name+' '+tone+' '+model+' '+(hex.includes(',')?'หลังคาดำ':'')).toLowerCase().includes(query)) continue;
-        const key=name.toLowerCase();
+        if(byId('only').checked&&!choices.slice(0,3).some((x,j)=>(byId('color-goal').value==='all'||+byId('color-goal').value===j)&&x.split(' / ').includes(tone)))continue;const key=name.toLowerCase();
         if(!paints.has(key)) paints.set(key,{name,hex,tone,models:[]});
         paints.get(key).models.push([slug,model]);
       }
@@ -3170,10 +3176,10 @@ body:has(#mk-modal[open]){overflow:hidden}
       });
       list.append(box);
     }
-    byId('count').textContent=paints.size?paints.size+' ชื่อสี · เรียงสีที่ตรงกับหัวข้อก่อน':'ไม่พบสี ลองล้างคำค้นหรือเลือกทุกรุ่น';
+    byId('count').textContent=paints.size?paints.size+' ชื่อสี · เรียงสีที่ตรงกับหัวข้อก่อน':'ไม่พบสี ลองปิดตัวกรอง ล้างคำค้น หรือเลือกทุกรุ่น';
   }
   byId('model').onchange=paintList;
-  byId('query').oninput=paintList;
+  byId('query').oninput=paintList;byId('only').onchange=paintList;
 
   function renderColors() {
     paintList();
@@ -3270,13 +3276,19 @@ body:has(#mk-modal[open]){overflow:hidden}
   ...'ทดลองทำชิ้นงานที่เห็นผลได้ในหนึ่งวัน|แบ่งเวลาระหว่างสองหน้าที่ลงในปฏิทิน|ตกลงว่าใครรับผิดชอบงานส่วนใด|แยกของที่ต้องเก็บไว้จากของที่กลัวจะเสีย|ขอความช่วยเหลือเฉพาะจุดจากคนที่ไว้ใจ|ตกลงสิ่งที่ให้ได้โดยไม่ทำให้ตัวเองลำบาก|เทียบผลที่ได้กับเวลาที่ลงไปก่อนทำต่อ|ฝึกขั้นตอนที่พลาดบ่อยแล้วขอคำติชม|มองย้อนว่าทักษะอะไรช่วยให้พึ่งตัวเองได้|คุยกับครอบครัวเรื่องสิ่งที่อยากรักษาไว้ในระยะยาว|กำหนดเป้าหมายการเรียนรู้ที่วัดผลได้|ทำรายการสั้น ๆ ที่ทำซ้ำได้ทุกวัน|ตรวจว่าการช่วยคนอื่นยังเหลือเวลาพักให้ตัวเองไหม|จัดสรรทรัพยากรโดยเผื่อสิ่งที่ต้องดูแลในอนาคต'.split('|')];
   const modal=byId('modal');
   modal.onclick=e=>{if(e.target===modal)modal.close()};
-  function face(i){
+  function face(i,rev){
     const id=i<22?i:[64,22,50,36][Math.floor((i-22)/14)]+(i-22)%14;
     const node=document.createElement('span');
-    node.className='mk-face';node.role='img';node.setAttribute('aria-label',deck[i][0]);
+    node.className='mk-face';node.role='img';node.setAttribute('aria-label',deck[i][0]);if(rev)node.classList.add('rev');
     node.style.backgroundPosition=(id%13*100/12)+'% '+Math.floor(id/13)*20+'%';
     return node;
   }
+const reversed=["ความตื่นเต้นอาจทำให้ตอบตกลงเร็วเกินไป","คำพูดที่น่าเชื่ออาจขาดหลักฐานรองรับ","เสียงรอบตัวอาจกลบความรู้สึกของคุณ","การดูแลคนอื่นอาจเบียดเวลาของตัวเอง","กฎที่เข้มเกินไปอาจปิดทางออกใหม่","คุณอาจเริ่มตั้งคำถามกับกติกาที่เคยยอมรับ","ความต้องการสองด้านอาจสวนทางกัน","การเร่งไปข้างหน้าโดยไม่มีจุดหมายทำให้เสียแรง","ความไม่มั่นใจอาจทำให้ประเมินตัวเองต่ำไป","การเก็บตัวนานเกินไปอาจตัดโอกาสรับความช่วยเหลือ","การยึดแผนเดิมอาจทำให้ปรับตัวช้า","ข้อมูลอาจยังไม่ครบทั้งสองฝ่าย","การรออาจกลายเป็นการผัดวัน","การยื้อสิ่งเดิมอาจทำให้เริ่มต้นใหม่ได้ยาก","การทุ่มสุดตัวสลับกับการหยุดยาวอาจทำให้เสียสมดุล","คุณอาจเริ่มเห็นวิธีออกจากวงจรที่ผูกมัด","การแก้จุดเล็กตั้งแต่วันนี้อาจช่วยลดแรงกระทบภายหลัง","ความผิดหวังอาจทำให้มองข้ามความคืบหน้า","ความคลุมเครืออาจทำให้ตีความไกลเกินจริง","ความคาดหวังสูงอาจบดบังเรื่องดีที่มีอยู่","การตำหนิตัวเองอาจขวางการเรียนรู้","เรื่องที่ยังค้างอาจขวางการปิดงาน","ความสนใจอาจยังไม่มากพอให้เริ่ม","ความกลัวการเปลี่ยนแปลงอาจทำให้ไม่กล้าเลือก","แผนขยายอาจติดเงื่อนไขที่คาดไม่ถึง","คนใกล้ตัวอาจยังไม่พร้อมสนับสนุน","การเลี่ยงข้อขัดแย้งอาจทำให้ปัญหาค้างอยู่","ความต้องการคำชมอาจนำหน้าคุณภาพ","แรงกดดันอาจทำให้ยอมถอยเร็วไป","ความรีบอาจทำให้สื่อสารคลาดเคลื่อน","ความเหนื่อยสะสมอาจทำให้ตั้งการ์ดสูง","การไม่กล้าแบ่งงานอาจสร้างภาระเกินจำเป็น","ความสนใจหลายอย่างอาจทำให้ขาดทิศทาง","อารมณ์ชั่ววูบอาจพาไปไกลกว่าที่ตั้งใจ","ความต้องการเด่นอาจทำให้ฟังคนอื่นน้อยลง","การนำแบบเร่งรัดอาจทำให้คนอื่นตามไม่ทัน","ใจอาจต้องการเวลาฟื้นก่อนเปิดรับเรื่องใหม่","การให้และรับอาจไม่เท่ากัน","การตามใจกลุ่มอาจเกินขอบเขตของตัวเอง","คุณอาจพร้อมมองโอกาสที่เคยปฏิเสธ","การยอมรับสิ่งที่เกิดขึ้นอาจเปิดทางให้ฟื้นตัว","คุณอาจพร้อมวางอดีตและเลือกจากปัจจุบัน","ตัวเลือกมากมายอาจทำให้ลืมว่าต้องการอะไร","การเดินจากไปอาจเป็นการหลบคำถามที่ยังไม่ตอบ","การได้สิ่งที่อยากได้อาจไม่ได้เติมเต็มใจ","ภาพฝันร่วมกันอาจต่างจากความต้องการจริง","ความน้อยใจอาจทำให้พูดไม่ตรงความต้องการ","อารมณ์ที่เปลี่ยนเร็วอาจทำให้คำสัญญาไม่แน่นอน","การเสียสละจนเกินกำลังอาจกลายเป็นความอึดอัด","ความเงียบอาจถูกเข้าใจว่าไม่ใส่ใจ","ประเด็นสำคัญอาจถูกข้อมูลรอบข้างบดบัง","แต่ละทางอาจมีข้อเสียที่ต้องยอมรับ","ความเจ็บเดิมอาจเริ่มคลี่คลาย","ความกระวนกระวายอาจทำให้พักได้ไม่เต็มที่","ความค้างใจอาจยังอยู่แม้การโต้เถียงจบแล้ว","ความกังวลเดิมอาจตามไปถึงจุดเริ่มต้นใหม่","การเปิดเผยเรื่องที่เก็บไว้อาจช่วยคลายความระแวง","คุณอาจเริ่มมองเห็นทางเลือกที่เคยมองข้าม","การเล่าความกังวลอาจช่วยให้เห็นทางออก","หลังจุดที่หนักที่สุดอาจเริ่มตั้งหลักได้ทีละน้อย","ข้อมูลบอกต่ออาจบิดเบือนจากต้นทาง","ความเร็วอาจพาออกนอกเป้าหมาย","ความตรงไปตรงมาอาจฟังดูเย็นชา","เหตุผลอาจถูกใช้เพื่อกดดันอีกฝ่าย","โอกาสที่เห็นอาจยังขาดทรัพยากรรองรับ","หลายภาระพร้อมกันอาจเริ่มเกินกำลัง","การแบ่งบทบาทไม่ชัดอาจทำให้งานซ้ำ","การยึดสิ่งที่มีแน่นเกินไปอาจจำกัดทางเลือก","การเริ่มรับความช่วยเหลืออาจทำให้ภาระเบาลง","ความช่วยเหลืออาจมีข้อผูกพันแฝง","แรงที่ทุ่มไปอาจยังไม่เห็นผลตามคาด","งานที่ทำซ้ำอาจเริ่มขาดความใส่ใจ","การใช้จ่ายเพื่อภาพลักษณ์อาจลดอิสระในอนาคต","ผลดีระยะสั้นอาจไม่ตอบเป้าหมายระยะยาว","ความตั้งใจอาจยังไม่กลายเป็นกิจวัตร","ความคุ้นเคยอาจกลายเป็นความเฉื่อย","การดูแลทรัพยากรอาจเริ่มเอียงไปด้านเดียว","ความอยากครอบครองอาจบดบังคุณค่าด้านอื่น"], axes=[["ก้าวเล็กแค่ไหนที่คุณพร้อมลองวันนี้","อยากเริ่มบทสนทนาเรื่องอะไรกับคนสำคัญ","งานทดลองชิ้นไหนทำให้เห็นผลได้เร็ว","ก่อนเริ่มมีค่าใช้จ่ายครั้งแรกอะไรบ้าง","ลองเส้นทางหรือทดลองขับก่อนตัดสินใจได้ไหม"],["เสียงของใครมีผลต่อการเลือกของคุณ","สิ่งที่คุณเข้าใจตรงกับที่อีกฝ่ายพูดไหม","ข้อมูลไหนต้องถามเจ้าของงานโดยตรง","ตัวเลขใดในใบเสนอราคายังไม่มีคำอธิบาย","จุดไหนของเส้นทางที่ต้องเช็กเพิ่มเติม"],["กิจวัตรไหนช่วยให้คุณรู้สึกมีแรงขึ้น","จะดูแลกันโดยไม่ฝืนใจตัวเองได้อย่างไร","ใครต้องการความช่วยเหลือในทีม","ค่าใช้จ่ายประจำรายการไหนที่มักลืม","ผู้ร่วมทางต้องการพื้นที่หรือเวลาพักแค่ไหน"],["ขอบเขตไหนที่อยากรักษาไว้","เรื่องไหนต้องตกลงให้ชัดทั้งสองฝ่าย","ใครเป็นคนตัดสินใจขั้นสุดท้าย","เพดานรายจ่ายที่ตั้งไว้ยังเหมาะไหม","เงื่อนไขไหนที่คุณจะไม่ยอมแลกกับความสะดวก"],["สองทางนี้ต่างกันที่คุณค่าอะไร","คุณกับอีกฝ่ายให้ความสำคัญกับอะไรต่างกัน","ถ้ารับงานนี้ต้องเลื่อนงานใด","สองทางเลือกมีค่าใช้จ่ายรวมต่างกันเท่าไร","ทางเลือกไหนตอบการใช้งานในวันธรรมดาได้ดีกว่า"],["ถ้าแผนเปลี่ยน คุณยังทำอะไรได้บ้าง","จะบอกความต้องการที่เปลี่ยนไปอย่างไร","ถ้ากำหนดส่งเลื่อน ใครต้องรู้ก่อน","ค่าใช้จ่ายใดจะเปลี่ยนเมื่อแผนสะดุด","ถ้าเดินทางตามแผนไม่ได้ มีทางสำรองอะไร"],["เรื่องไหนพักไว้ก่อนได้","ต้องการพื้นที่ส่วนตัวแบบไหนจึงจะกลับมาคุยกันได้","งานใดแบ่งให้คนอื่นช่วยได้","มีรายจ่ายอะไรที่รอให้ข้อมูลครบก่อนได้","ตารางเดินทางเผื่อเวลาพักไว้พอไหม"],["อะไรคือสัญญาณว่าคุณก้าวหน้าแล้ว","มีเรื่องใดที่อยากขอบคุณอีกฝ่าย","ผลงานไหนควรเก็บเป็นตัวอย่าง","เป้าหมายที่เคยตั้งไว้สำเร็จแค่ไหนแล้ว","หลังลองใช้งานจริง สิ่งไหนตอบโจทย์ที่สุด"],["ความเห็นที่ต่างทำให้เห็นอะไรเพิ่ม","จะพูดเรื่องที่ไม่เห็นด้วยโดยไม่กล่าวโทษอย่างไร","ทีมใช้เกณฑ์เดียวกันตัดสินงานหรือยัง","ถ้าออกค่าใช้จ่ายร่วมกัน ใครรับส่วนใด","ผู้ร่วมทางเห็นต่างกันเรื่องเวลา งบ หรือจุดหมาย"],["สิ่งที่ทำอยู่คุ้มกับแรงที่ใช้ไหม","การให้เวลากันแบบไหนมีความหมายที่สุด","มีขั้นตอนไหนที่ควรฝึกซ้ำหรือปรับใหม่","รายจ่ายจริงต่างจากงบที่วางไว้ตรงไหน","ค่าใช้จ่ายตลอดการใช้งานต่างจากที่คาดอย่างไร"]], thematic='001233453653654355171704578735660023047145547720221486851115101309332599770323';
+function reading(i,rev,topic){
+const question=axes[thematic[i]][topic];
+return {key:rev?reversed[i]:deck[i][1],question,action:rev?'ลองทบทวนก่อนลงมือ · '+guidance[i]:guidance[i]};
+}
+for(const field of ['topic','direction'])byId(field).addEventListener('change',dealCards);
 const symbols=["คนเดินทางเงยหน้าที่ขอบผา ความตื่นเต้นอาจทำให้มองข้ามสิ่งใกล้ตัว","บนโต๊ะมีเครื่องมือครบทั้งสี่ชุด ความพร้อมเริ่มจากการรู้ว่าจะหยิบอะไรมาใช้","ม่านหลังเสาสองต้นสื่อว่ายังมีเรื่องที่มองไม่เห็นจากจุดที่ยืนอยู่","รวงข้าวรอบบัลลังก์ชวนมองสิ่งที่ค่อย ๆ งอกงามเมื่อได้รับการดูแล","บัลลังก์หินให้ความมั่นคง แต่ก็ชวนถามว่ากติกาเดิมยังยืดหยุ่นพอไหม","ผู้เรียนสองคนตรงหน้าครูสะท้อนการสืบทอดความรู้และความเชื่อของกลุ่ม","คนสองคนใต้เทวดาชวนมองความผูกพันที่เกิดจากการเลือกด้วยใจตรงกัน","สฟิงซ์สองสีหน้ารถศึกสื่อถึงแรงดึงคนละทางที่ต้องพาไปสู่เป้าหมายเดียวกัน","หญิงสาวแตะปากสิงโตอย่างสงบ ความมั่นใจอาจแสดงออกผ่านความนุ่มนวล","แสงโคมส่องได้เพียงระยะใกล้ บางครั้งรู้แค่ก้าวถัดไปก็เพียงพอ","วงล้อที่หมุนสื่อถึงจังหวะขึ้นลงที่เราเลือกเวลาเองไม่ได้ทั้งหมด","ตาชั่งกับดาบสื่อถึงการชั่งน้ำหนักให้รอบคอบก่อนตัดสินอย่างชัดเจน","คนห้อยหัวมีสีหน้าสงบ การพักอาจทำให้เห็นสิ่งที่มองข้ามเมื่อรีบเร่ง","ดวงอาทิตย์ระหว่างหอคอยในฉากหลังชวนมองชีวิตช่วงใหม่หลังการเปลี่ยนผ่าน","การเทน้ำระหว่างถ้วยสองใบสื่อถึงการค่อย ๆ ปรับจนพบสัดส่วนที่ลงตัว","โซ่ที่คล้องหลวมชวนสำรวจว่านิสัยใดกำลังทำให้รู้สึกติดอยู่กับที่","ฟ้าผ่าจนยอดหอคอยหลุด สื่อถึงความเชื่อเดิมที่ถูกท้าทายอย่างกะทันหัน","น้ำที่รินลงบนพื้นดินและผิวน้ำสื่อถึงการเติมพลังทั้งกายและใจ","ทางเดินในแสงจันทร์เห็นได้ไม่ชัด ใจจึงอาจเติมช่องว่างด้วยความกลัว","เด็กบนหลังม้าท่ามกลางแสงสว่างสื่อถึงความสุขที่แสดงออกได้อย่างเปิดเผย","เสียงแตรปลุกผู้คนให้ลุกขึ้น เปรียบเหมือนช่วงที่พร้อมกลับมาทบทวนชีวิต","พวงมาลัยที่ล้อมผู้ร่ายรำสื่อถึงการเดินทางครบวงจรและการรวมบทเรียนเข้าด้วยกัน","ไม้ที่เพิ่งแตกใบคือแรงบันดาลใจที่ยังต้องลงมือเลี้ยงดู","ลูกโลกในมือกับกำแพงตรงหน้าชวนชั่งใจระหว่างพื้นที่คุ้นเคยกับทางใหม่","เรือไกลฝั่งสะท้อนช่วงรอผลหลังเริ่มเดินตามแผน","ซุ้มดอกไม้คือจุดพักฉลองความก้าวหน้าระหว่างทาง","ไม้ที่ไขว้กันสะท้อนหลายความคิดที่ยังหาจังหวะร่วมกันไม่ได้","พวงชัยบนไม้สื่อถึงผลงานที่คนรอบข้างเริ่มมองเห็น","คนบนเนินต้องรักษาจุดยืนแม้มีแรงกดดันหลายด้าน","ไม้แปดอันพุ่งไปทางเดียวกัน สื่อถึงช่วงที่หลายเรื่องเดินหน้าพร้อมกัน","ผ้าพันแผลบอกถึงความเหนื่อยล้าของคนที่ยังยืนหยัด","ไม้เต็มอ้อมแขนบังทางข้างหน้า ภาระที่รับไว้อาจมากเกินกำลัง","เด็กหนุ่มมองไม้ในมืออย่างสนใจ สะท้อนความอยากลองก่อนมีแผนชัดเจน","ม้าที่ยกขาหน้าสื่อถึงความพร้อมลุยที่อาจเร็วกว่าการเตรียมตัว","ดอกทานตะวันสื่อถึงความมั่นใจที่ช่วยให้คนรอบข้างกล้าแสดงออก","ไม้แตกใบในมือราชาชวนมองบทบาทผู้นำที่พาความคิดไปสู่การลงมือ","น้ำล้นถ้วยสื่อถึงความรู้สึกใหม่ที่ต้องการพื้นที่แสดงออก","คนสองคนยื่นถ้วยให้กัน สื่อถึงการตอบรับจากทั้งสองฝ่าย","ถ้วยสามใบที่ยกขึ้นพร้อมกันสะท้อนกำลังใจจากกลุ่มเพื่อน","คนกอดอกยังไม่รับถ้วยที่ยื่นมา ความอิ่มตัวอาจบดบังทางเลือก","คนในภาพมองถ้วยที่ล้มจนลืมสองใบที่ยังตั้งอยู่ข้างหลัง","ถ้วยดอกไม้ที่เด็กส่งให้กันชวนย้อนถึงความอบอุ่นในอดีต","ภาพหลากหลายในถ้วยบนเมฆชวนแยกความฝันกับทางเลือกที่ทำได้จริง","คนเดินห่างจากถ้วยที่ยังตั้งอยู่ บางสิ่งยังดีแต่ไม่ตอบโจทย์ใจแล้ว","ถ้วยเรียงอยู่ด้านหลังชายที่ยิ้มพอใจ ชวนถามว่าแค่ไหนจึงเรียกว่าพอ","สายรุ้งเหนือครอบครัวสะท้อนความสุขจากการรู้สึกเป็นส่วนหนึ่งของกันและกัน","ปลาที่โผล่จากถ้วยสื่อถึงความรู้สึกที่เกิดขึ้นโดยไม่ทันตั้งตัว","อัศวินถือถ้วยยื่นไปข้างหน้า สะท้อนความกล้าบอกความรู้สึก","ถ้วยมีฝาปิดชวนให้รับฟังอย่างลึกซึ้งและเคารพพื้นที่ส่วนตัว","บัลลังก์กลางคลื่นสื่อถึงการรักษาความสงบท่ามกลางอารมณ์ที่เปลี่ยนไป","ดาบชูผ่านมงกุฎสื่อถึงความคิดที่ช่วยให้เห็นประเด็นชัดขึ้น","ผ้าปิดตากับดาบไขว้สะท้อนการชะลอทางเลือกที่ตัดสินใจยาก","หัวใจกลางสายฝนสื่อถึงความเจ็บจากคำพูดหรือความจริงที่ต้องรับรู้","ร่างที่นอนนิ่งใต้ดาบสะท้อนช่วงพักเพื่อให้ใจได้ฟื้นตัว","คนที่เก็บดาบไว้ได้ยืนห่างจากคนที่เดินจากไป ชัยชนะอาจมีต้นทุนทางใจ","เรือพาดาบข้ามน้ำไปด้วย การเปลี่ยนที่อาจยังพาความคิดเดิมติดไป","คนถือดาบหันกลับไปมอง สื่อถึงแผนที่ยังมีบางส่วนถูกปิดบัง","ดาบรอบตัวเว้นช่องว่างไว้ ความกลัวอาจทำให้มองไม่เห็นทางออก","คนนั่งกุมหน้าบนเตียงสะท้อนความคิดวนที่รบกวนเวลาพัก","แสงที่ขอบฟ้าชวนมองการฟื้นตัวหลังเรื่องยากมาถึงจุดสิ้นสุด","สายตาที่คอยสังเกตท่ามกลางลมแรงสะท้อนความอยากรู้และความระวังตัว","ม้าที่พุ่งสวนลมสื่อถึงการรีบปกป้องความคิดจนฟังคนอื่นไม่ทัน","มือหนึ่งเปิดรับ อีกมือถือดาบ สื่อถึงการรับฟังพร้อมรักษาขอบเขต","ดาบที่ตั้งตรงสะท้อนความรับผิดชอบของคนที่ต้องตัดสินด้วยเหตุผล","เหรียญเหนือสวนกับทางเดินสื่อถึงโอกาสที่ต้องลงแรงจึงจะเกิดผล","เหรียญสองวงที่เคลื่อนไปมาสะท้อนการสลับดูแลหลายหน้าที่","ช่างกับผู้ดูแบบในอาคารสะท้อนงานที่สำเร็จจากทักษะต่างกัน","การกอดเหรียญแน่นให้ความรู้สึกปลอดภัยแต่อาจทำให้ขยับตัวยาก","คนกลางหิมะข้างหน้าต่างที่มีแสงชวนมองหาความช่วยเหลือใกล้ตัว","ตาชั่งในมือผู้แจกเหรียญชวนมองความเป็นธรรมของการให้และรับ","คนสวนหยุดดูผลผลิตเพื่อประเมินว่าสิ่งที่ทำมาคุ้มแรงเพียงใด","ช่างทำเหรียญทีละชิ้นสะท้อนความชำนาญจากการฝึกซ้ำอย่างตั้งใจ","สวนองุ่นที่ออกผลสะท้อนอิสระที่เกิดจากความพยายามสะสมของตัวเอง","คนหลายวัยใต้ซุ้มบ้านสื่อถึงสิ่งที่ส่งต่อให้กันได้ในระยะยาว","สายตาจดจ่อกับเหรียญสะท้อนความตั้งใจเรียนรู้ทักษะที่ใช้ได้จริง","ม้าที่ยืนนิ่งหน้าทุ่งสะท้อนการทำตามแผนอย่างอดทน","เหรียญบนตักท่ามกลางสวนสื่อถึงการดูแลคนรอบตัวผ่านสิ่งจำเป็นในชีวิต","บัลลังก์ท่ามกลางเถาองุ่นสะท้อนการดูแลสิ่งที่สร้างไว้ให้คงอยู่"];
   function dealCards(){
     const pool=deck.map((_,i)=>i), hand=byId('hand'), readings=[];
@@ -3285,7 +3297,7 @@ const symbols=["คนเดินทางเงยหน้าที่ขอ�
 const progress=()=>byId('step').textContent=readings.length===labels.length?'เปิดครบแล้ว · แตะไพ่ที่เปิดเพื่ออ่านซ้ำ':'เลือกใบที่ '+(readings.length+1)+' จาก '+labels.length+' · '+labels[readings.length];progress();
     for(let slot=1;slot<=6;slot++){
       const [i]=pool.splice(Math.floor(Math.random()*pool.length),1);
-      const [name,key]=deck[i],button=document.createElement('button'),art=document.createElement('span'),title=document.createElement('span');
+      const rev=byId('direction').value==='both'&&Math.random()<.5,topic=byId('topic'),{key,question,action}=reading(i,rev,topic.selectedIndex),name=deck[i][0]+(rev?' · กลับหัว':' · ตั้งตรง'),button=document.createElement('button'),art=document.createElement('span'),title=document.createElement('span');
       button.type='button';button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-label','เปิดไพ่ใบที่ '+slot);
       art.className='mk-card-art';art.textContent='✧';title.textContent='0'+slot;button.append(art,title);hand.append(button);
       let position;
@@ -3293,16 +3305,16 @@ const progress=()=>byId('step').textContent=readings.length===labels.length?'เ
         if(!position){
           position=labels[readings.length];
           button.classList.add('mk-revealed');button.setAttribute('aria-label',position+' · '+name);
-          art.replaceChildren(face(i));title.textContent=name;
-          readings.push([position+' · '+name,key+' · แตะไพ่เดิมเพื่ออ่านซ้ำ']);progress();
+          art.replaceChildren(face(i,rev));title.textContent=name;
+          readings.push([position+' · '+name,key+' • '+question+' · แตะไพ่เดิมเพื่ออ่านซ้ำ']);progress();
           showResults('tarot-result',readings);
           if(readings.length===labels.length)hand.querySelectorAll('button:not(.mk-revealed)').forEach(b=>b.disabled=true);
         }
         byId('position').textContent=position+' • '+(i<22?'ไพ่ชุดใหญ่':['ชุดไม้เท้า','ชุดถ้วย','ชุดดาบ','ชุดเหรียญ'][Math.floor((i-22)/14)]);
-        byId('name').textContent=name;byId('art').replaceChildren(face(i));byId('key').textContent=key;
-byId('story').textContent=symbols[i];byId('reflect').textContent=
-({'สถานการณ์':'เรื่องนี้กำลังปรากฏในชีวิตคุณอย่างไร?','สิ่งที่ควรพิจารณา':'ลองสำรวจว่ามีด้านใดที่คุณกำลังมองข้ามอยู่?','แนวทาง':'ใช้ประเด็นนี้เลือกก้าวต่อไปที่คุณทำได้จริง','ประเด็นที่ควรใส่ใจ':'ลองนึกถึงเหตุการณ์ล่าสุดที่ทำให้คุณตั้งคำถามนี้'})[position];
-        byId('action').textContent=guidance[i];modal.showModal();modal.scrollTop=0;
+        byId('name').textContent=name;byId('art').replaceChildren(face(i,rev));byId('key').textContent=key;
+byId('story').textContent='สัญลักษณ์ในภาพ · '+symbols[i];byId('reflect').textContent=topic.value+' · '+question+({สถานการณ์:' ลองนึกถึงเหตุการณ์ที่เพิ่งเกิดขึ้น',สิ่งที่ควรพิจารณา:' มีมุมไหนที่ยังไม่ได้ฟัง?',แนวทาง:' เลือกหนึ่งสิ่งที่ทำได้วันนี้'}[position]||'');
+
+        byId('action').textContent=action;modal.showModal();modal.scrollTop=0;
       };
     }
   }
@@ -3361,9 +3373,10 @@ byId('story').textContent=symbols[i];byId('reflect').textContent=
       ['เลขทุกตัวรวมเลขหน้าหมวด', numeric]
     ];
     if (letters && !missingLetters) equations.push(['รวมตัวอักษรและตัวเลข', [...prefix].map(Number).concat(mapped, tail)]);
-    const results=equations.map(([label,numbers],i)=>[
+    const results=equations.filter((_,k)=>k!==1||prefix).map(([label,numbers],i)=>[
       label+' = '+sum(numbers),numbers.join(' + ')+' = '+sum(numbers)+' • '+describeSum(sum(numbers),i===0)
     ]);
+if(letters&&!missingLetters){const other=[...letters].map(c=>baseGroups.findIndex(g=>g.includes(c))+1).map(n=>n===3?4:n===4?3:n);const standard=[...letters].reduce((v,c)=>v+baseGroups.findIndex(g=>g.includes(c))+1,sum(numeric));const alt=sum(numeric)+sum(other);if(alt!==standard)results.push(['เทียบสองวิธี · ผลรวมทั้งป้าย','SiamNumbers = '+standard+' · สลับกลุ่ม 3 กับ 4 = '+alt]);}
     if(missingLetters)results.push(['ไม่มีค่าอักษรในตาราง','ระบบยังคำนวณตัวเลขครบ แต่ไม่รวมหมวดอักษรที่ไม่มีค่าอ้างอิง']);
     else if(letters)results.push(['ค่าอักษร', [...letters].map((l,i)=>l+' = '+mapped[i]).join(' · ')]);
     results.push(['ตัวเลขเรียงตามป้าย · ดาวประจำเลขตาม Horakom',numeric.map((n,j)=>(prefix&&j===0?'หน้าหมวด ':'')+n+' = '+['มฤตยู','อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์','ราหู','เกตุ'][n]).join(' • '),'neutral',true]);
