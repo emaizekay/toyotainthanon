@@ -995,7 +995,7 @@ SOFTWARE.
               <p id="contactConsultantTitle">ที่ปรึกษาการขายรถยนต์ใหม่ • โตโยต้าอินทนนท์ เชียงใหม่</p>
             </div>
           </div>
-          <p id="contactConsultantSlogan">ดูแลโปร่งใส ครบทุกขั้นตอน ตั้งแต่ช่วยเลือกรุ่นรถ คำนวณไฟแนนซ์ เช็กเอกสาร จนถึงวันส่งมอบ</p>
+          <p id="contactConsultantSlogan">ยังไม่แน่ใจว่าโตโยต้ารุ่นไหนเหมาะกับคุณ? ให้มิคช่วยเปรียบเทียบรุ่นรถ วางแผนงบประมาณ และดูแลคุณตั้งแต่เริ่มสนใจจนถึงวันรับรถครับ</p>
           <div class="contact-mick-channels">
             <a id="contactMickLine" href="https://line.me/R/oaMessage/%40948nfnyt" target="_blank" rel="noopener noreferrer" class="contact-mick-button contact-mick-line">
               <i data-lucide="message-circle" aria-hidden="true"></i>
@@ -1879,14 +1879,14 @@ body:has(#mk-modal[open]){overflow:hidden}
       setAvatarEl('heroAvatar');
       document.getElementById('heroConsultantName').textContent = p.consultant_name;
       document.getElementById('heroConsultantTitle').textContent = p.consultant_title;
-      document.getElementById('heroConsultantSlogan').textContent = p.consultant_slogan;
+      document.getElementById('heroConsultantSlogan').textContent = p.consultant_slogan === 'ดูแลโปร่งใส ครบทุกขั้นตอน ตั้งแต่ช่วยเลือกรุ่นรถ คำนวณไฟแนนซ์ เช็กเอกสาร จนถึงวันส่งมอบ' ? FALLBACK_PROFILE.consultant_slogan : p.consultant_slogan;
 
       document.getElementById('contactDealerName').textContent = p.dealer_name;
       document.getElementById('contactDealerAddress').textContent = p.dealer_address;
       setAvatarEl('contactAvatar');
       document.getElementById('contactConsultantName').textContent = p.consultant_name;
       document.getElementById('contactConsultantTitle').textContent = p.consultant_title;
-      document.getElementById('contactConsultantSlogan').textContent = p.consultant_slogan;
+      document.getElementById('contactConsultantSlogan').textContent = p.consultant_slogan === 'ดูแลโปร่งใส ครบทุกขั้นตอน ตั้งแต่ช่วยเลือกรุ่นรถ คำนวณไฟแนนซ์ เช็กเอกสาร จนถึงวันส่งมอบ' ? FALLBACK_PROFILE.consultant_slogan : p.consultant_slogan;
       document.getElementById('contactConsultantPhone').textContent = p.consultant_phone;
       updateCustomerLinks();
       const phone = String(p.consultant_phone || '').replace(/[^0-9+]/g, '');
