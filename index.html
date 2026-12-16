@@ -147,7 +147,7 @@ SOFTWARE.
 @media(max-width:480px){.mick-header-row{flex-direction:column;height:auto;gap:6px;padding:8px 0}.mick-header-row>button,.mick-header-row>div{width:100%}.mick-header-row>div{justify-content:space-between;gap:4px;flex-wrap:wrap}.mick-header-row .lang-btn{padding:7px 5px}#btnHeaderRegister,#btnOpenCompare{padding:9px 7px}}
 @media(max-width:540px){.showroom-consultant{padding:16px}.showroom-consultant .mt-6{margin-top:14px}#catalogFbLink{width:100%}.mck-cat{right:4px;transform:scale(.7);transform-origin:bottom right}}
 </style>
-</head>
+<script>window.dataLayer=window.dataLayer||[];document.addEventListener('click',function(e){const a=e.target.closest('a');if(!a)return;const u=new URL(a.href,location.href);const event=u.protocol==='tel:'?'phone_click':u.hostname==='line.me'||u.hostname==='lin.ee'?'line_click':null;if(event)window.dataLayer.push({event})})</script></head>
 <body class="min-h-screen flex flex-col">
 
   <!-- ==================== STICKY WORLD-CLASS HEADER ==================== -->
@@ -951,7 +951,7 @@ SOFTWARE.
             </details>
           </div>
 
-          <button type="submit" id="btnSubmitLead" class="w-full py-4 rounded-2xl bg-[#EB0A1E] hover:bg-[#C40818] text-white text-base font-extrabold shadow-sm transition flex items-center justify-center gap-2">
+          <div id="mxRetry" hidden role="alert" style="padding:16px;background:#fff4dd;color:#532c12;border-radius:14px;margin-bottom:14px">ยังยืนยันการบันทึกไม่ได้ ข้อมูลยังอยู่ในฟอร์มนี้ ลองส่งซ้ำได้ หรือแจ้งมิคทาง LINE เพื่อตรวจรายการเดิม<br><a style="display:inline-block;padding:10px 0;font-weight:bold;text-decoration:underline" target="_blank" rel="noopener noreferrer" href="https://line.me/R/oaMessage/%40948nfnyt">ทักมิคทาง LINE</a></div><button type="submit" id="btnSubmitLead" class="w-full py-4 rounded-2xl bg-[#EB0A1E] hover:bg-[#C40818] text-white text-base font-extrabold shadow-sm transition flex items-center justify-center gap-2">
             <i data-lucide="check-circle-2" class="w-5 h-5"></i>
             <span data-i18n="reg_submit">ส่งข้อมูลรับข้อเสนอพิเศษ</span>
           </button>
@@ -2647,7 +2647,9 @@ quote_summary:[...extras,mx('regSummary').value.trim(),autoNote&&!mx('regSummary
         const result = await response.json();
         confirmed = result.status === 'ok' && result.request_id === payload.request_id;
       } catch (_) {}
+      document.getElementById('mxRetry').hidden=confirmed;
       if (confirmed) {
+        window.dataLayer.push({event:'generate_lead',model:modelId,kind:testDrive?'test_drive':'quote'});
         window.__leadRequestId = null;
         document.getElementById('leadRegForm').classList.add('hidden');
         document.getElementById('regSuccessBox').classList.remove('hidden');
@@ -2987,7 +2989,7 @@ if(!r.valid)return jumpToRegister(state.fin.modelId,'ขอยืนยันอ
         });
       });
     }
-const mxPages=["land-cruiser-fj","yaris-ativ","yaris-cross","bz4x","fortuner-leader"];let mxRouting=false;
+const mxPages=["yaris-ativ","yaris-ativ-gr","yaris","corolla-altis","corolla-altis-gr","camry","yaris-cross","corolla-cross","fortuner-leader","land-cruiser-fj","bz4x","fortuner-legender","fortuner-gr","hilux-champ","hilux-revo-std","hilux-revo-z","hilux-travo-std","hilux-travo-pre","hilux-travo-overland","hilux-travo-e","veloz","innova-zenix","hiace","commuter","majesty","alphard"];let mxRouting=false;
 function mxLink(path){const tags=new URLSearchParams();for(const k of ['utm_source','utm_medium','utm_campaign','utm_content'])if(mxParams.has(k))tags.set(k,mxParams.get(k).slice(0,64));return escapeHtml(path+(tags.size?'?'+tags:''))}
 function mxRoute(){
  const [target='home',model='']=location.hash.slice(1).split('/');
