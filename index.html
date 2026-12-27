@@ -2309,7 +2309,7 @@ const dsrBadge='ภาระผ่อนรวม '+dsr.toFixed(1)+'% ของ�
 
             <div class="grid grid-cols-2 gap-2 pt-2">
               <button type="button" data-adv-calc="${escapeHtml(m.model_id)}" class="py-2.5 px-3 rounded-xl border border-slate-300 hover:border-slate-900 text-xs font-bold text-slate-800 transition">${dict.adv_btn_adj}</button>
-              <button type="button" data-adv-reg="${escapeHtml(m.model_id)}" data-adv-pmt="${loan.monthlyPayment}" class="py-2.5 px-3 rounded-xl bg-[#EB0A1E] hover:bg-[#C40818] text-white text-xs font-bold transition">${dict.adv_btn_pick}</button>
+              <button type="button" data-adv-reg="${escapeHtml(m.model_id)}" class="py-2.5 px-3 rounded-xl bg-[#EB0A1E] hover:bg-[#C40818] text-white text-xs font-bold transition">${dict.adv_btn_pick}</button>
             </div>
           </div>
         `;
@@ -2840,7 +2840,10 @@ for(const id of ['finDiscountInput','finTradeInInput','finPaintSelect'])document
         const regBtn = e.target.closest('[data-adv-reg]');
         if (regBtn) {
 
-          jumpToRegister(regBtn.dataset.advReg, `จากผู้ช่วยตัดสินใจ: ${document.getElementById('advMonths').value} งวด • ดาวน์ ${state.advisor.downPct}% • ประมาณการค่างวด ${formatBaht(regBtn.dataset.advPmt)}/ด.`);
+          const months=Number(document.getElementById('advMonths').value), pct=state.advisor.downPct;
+          const model=state.models.find(m=>m.model_id===regBtn.dataset.advReg), loan=model?listLoan(model,pct,months):null;
+          const payment=loan?.valid?'ประมาณการค่างวด '+formatBaht(loan.monthlyPayment)+'/ด.':'ขอยืนยันอัตราและค่างวดกับมิค';
+          jumpToRegister(regBtn.dataset.advReg, `จากผู้ช่วยตัดสินใจ: ${months} งวด • ดาวน์ ${pct}% • ${payment}`);
         }
       });
 
@@ -3026,7 +3029,20 @@ document.addEventListener('click',e=>{const link=e.target.closest('a[href^="#"]'
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
       renderAllViews();
-      initEvents();mxAppointment();mx('btnHeaderRegister').addEventListener('click',()=>{if(!mx('regSuccessBox').classList.contains('hidden'))mx('btnSuccessReset').click()});document.querySelectorAll('.mx-cars a').forEach(a=>a.setAttribute('href',mxLink(a.getAttribute('href')).replaceAll('&amp;','&')));if(location.hash)mxRoute();
+      initEvents();mxAppointment();
+      // Revalidate remaining open finance views on Bangkok date rollover.
+      let financeViewDate=financeDate.format(new Date());
+      const refreshFinanceOnDateChange=()=>{
+        const current=financeDate.format(new Date());
+        if(current===financeViewDate)return;
+        financeViewDate=current;
+        updateFinanceUI();
+        renderAdvisorResults();
+        if(!document.getElementById('compareModal').classList.contains('hidden'))renderCompareModal();
+      };
+      setInterval(refreshFinanceOnDateChange,30000);
+      document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshFinanceOnDateChange()});
+      mx('btnHeaderRegister').addEventListener('click',()=>{if(!mx('regSuccessBox').classList.contains('hidden'))mx('btnSuccessReset').click()});document.querySelectorAll('.mx-cars a').forEach(a=>a.setAttribute('href',mxLink(a.getAttribute('href')).replaceAll('&amp;','&')));if(location.hash)mxRoute();
       if (/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(STAFF_PORTAL_URL)) {
         const link = document.getElementById('staffPortalLink');
         link.href = STAFF_PORTAL_URL;
