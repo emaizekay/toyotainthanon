@@ -38,12 +38,21 @@ def extract(page,now):
     if models<10:raise ValueError('Invalid model list')
     return dict(checked=now.isoformat(timespec='seconds'),offers=list(offers.values()))
 if __name__=='__main__':
-    for slug in ['camry','yarisativ','corollacross']:
+    slugs=['camry','yarisativ','corollacross']
+    empty_checks=0
+    for slug in slugs:
         try:
             page=subprocess.check_output(['curl','-fsSL','--max-time','35','--retry','1','https://www.toyota.co.th/model/'+slug]).decode()
             result=extract(page,dt.datetime.now(BKK))
+            print(f"{slug}: {len(result['offers'])} eligible dated offers")
             if result['offers']:break
-        except Exception as e:print(type(e).__name__,file=sys.stderr)
-    else:sys.exit('No dated offers found. Inspect official source.')
+            empty_checks+=1
+        except Exception as e:print(f'{slug}: {type(e).__name__}: {e}',file=sys.stderr)
+    else:
+        # An empty feed is valid only after all official model pages parsed
+        # successfully. A fetch or model-list failure must not erase it.
+        if empty_checks!=len(slugs):
+            sys.exit('Unable to verify dated offers from all official model pages. Keeping existing feed.')
+        print('All official model pages verified: no eligible dated offers; refreshing empty feed.')
     Path('data/toyota-offers.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
     print(result['checked'],len(result['offers']))
